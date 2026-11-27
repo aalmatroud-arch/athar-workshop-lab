@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أثر تواصل – نشاط مصغّر</title>
+<meta name="description" content="نشاط توضيحي أولي من مبادرة أثر تواصل: أرى الكلمة… أفهمها… أتواصل بها">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Tajawal:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#F4F5F8;--card:#fff;--edge:#D9C8F5;--lav:#EDE3FD;--p:#7030A0;--p2:#5B2386;--lp:#BE88FE;--teal:#1F6E8C;--teal2:#17586F;--text:#2E2A3D;--muted:#55506A;--ok:#1E7A4C;--okbg:#E3F5EC;--bad:#A3243B;--badbg:#FBE7EA;
+--body:"IBM Plex Sans Arabic",Tajawal,Tahoma,Arial,sans-serif;--head:Tajawal,"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:18px;line-height:1.85}
+header{background:linear-gradient(120deg,#7030A0,#4B3F9E 55%,#1F6E8C);color:#fff;padding:14px 16px 18px}
+.top{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.top img{width:48px;height:48px;border-radius:12px;background:#fff}
+.top h1{font-family:var(--head);font-size:clamp(22px,4.5vw,32px);margin:0;line-height:1.3}
+.top p{margin:0;font-size:clamp(15px,2.6vw,18px);opacity:.95}
+.badge{display:inline-block;margin-top:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:2px 12px;font-size:14px}
+main{max-width:880px;margin:0 auto;padding:16px}
+.words{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+.words button{font-family:var(--head);font-weight:700;font-size:18px;min-height:44px;padding:4px 16px;border-radius:999px;border:2px solid var(--edge);background:#fff;color:var(--text);cursor:pointer}
+.words button[aria-pressed="true"]{background:var(--p);border-color:var(--p);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;padding:0;list-style:none}
+.steps li{background:#fff;border:2px solid var(--edge);border-radius:14px;text-align:center;padding:6px 4px;font-family:var(--head);font-weight:700;font-size:clamp(15px,3vw,19px);color:var(--muted)}
+.steps li.on{border-color:var(--p);color:var(--p);background:var(--lav)}
+.steps li.done{border-color:var(--ok);color:var(--ok);background:var(--okbg)}
+.card{background:var(--card);border:2px solid var(--edge);border-radius:20px;padding:18px;box-shadow:0 6px 18px rgba(75,63,158,.08)}
+.card h2{font-family:var(--head);color:var(--teal);margin:0 0 10px;font-size:clamp(22px,4.5vw,30px);line-height:1.4}
+.see{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+.see img{width:100%;max-width:320px;aspect-ratio:1;object-fit:cover;border-radius:18px;border:2px solid var(--edge);justify-self:center}
+.big{font-family:var(--head);font-weight:800;font-size:clamp(56px,13vw,104px);color:var(--p);text-align:center;line-height:1.5}
+.note{color:var(--muted);font-size:16px;margin:8px 0 0}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.choices button{border:3px solid var(--edge);background:#fff;border-radius:18px;padding:8px;cursor:pointer;transition:opacity .25s,transform .15s;min-height:44px;font:inherit;color:inherit}
+.choices button img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.choices button:focus-visible,.words button:focus-visible,.go:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.choices button.faded{opacity:.25;pointer-events:none}
+.choices button.right{border-color:var(--ok);background:var(--okbg)}
+.choices button.hint{border-color:var(--lp);box-shadow:0 0 0 4px var(--lav)}
+.sent{display:grid;gap:10px}
+.sent button{font-family:var(--head);font-weight:700;font-size:clamp(22px,5vw,30px);text-align:right;padding:10px 18px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.prompt{font-family:var(--head);font-weight:800;font-size:clamp(26px,6vw,40px);margin:0 0 12px;text-align:center}
+.prompt b{color:var(--p)}
+.situation{display:flex;gap:14px;align-items:center;background:var(--lav);border-radius:16px;padding:10px 14px;margin-bottom:12px;font-size:clamp(18px,4vw,22px);font-weight:700}
+.situation img{width:84px;height:84px;object-fit:cover;border-radius:12px;flex:none}
+.msg{min-height:34px;margin:10px 0 0;font-weight:700;text-align:center}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.go{font-family:var(--head);font-weight:800;font-size:20px;min-height:48px;padding:6px 26px;border:0;border-radius:999px;background:var(--teal);color:#fff;cursor:pointer}
+.go.alt{background:#fff;color:var(--p);border:2px solid var(--p)}
+.go[disabled]{opacity:.4;cursor:default}
+.help{font-family:var(--head);font-weight:700;font-size:17px;min-height:44px;padding:4px 18px;border-radius:999px;border:2px dashed var(--lp);background:#fff;color:var(--p2);cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:17px}
+th,td{border-bottom:1px solid var(--edge);padding:8px;text-align:right}
+th{color:var(--teal);font-family:var(--head)}
+.stars{color:#E0A100;font-size:22px;letter-spacing:2px}
+footer{max-width:880px;margin:0 auto;padding:8px 16px 28px;color:var(--muted);font-size:14px;text-align:center}
+[hidden]{display:none!important}
+@media (max-width:560px){.see{grid-template-columns:1fr}.choices{gap:8px}.card{padding:14px}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="top"><img src="img/athar-mark.png" alt="شعار أثر تواصل">
+<div><h1>أرى الكلمة… أفهمها… أتواصل بها</h1><p>نشاط مصغّر من مبادرة «أثر تواصل»</p><span class="badge">نموذج توضيحي أولي – لا يمثل المنظومة المتكاملة</span></div></div></header>
+<main>
+<div class="words" role="group" aria-label="اختاري الكلمة" id="words"></div>
+<ol class="steps" id="steps"><li>١. أرى</li><li>٢. أفهم</li><li>٣. أتواصل</li></ol>
+
+<section class="card" id="s1" aria-live="polite">
+  <h2>أرى الكلمة</h2>
+  <div class="see"><img id="seeImg" alt=""><div><div class="big" id="seeWord"></div><p class="note">انظري إلى الصورة واقرئي الكلمة.</p></div></div>
+  <div class="row"><button class="go" id="toS2">التالي: أفهم</button></div>
+</section>
+
+<section class="card" id="s2" hidden>
+  <h2>أفهم الكلمة</h2>
+  <p class="prompt">أين <b id="askWord"></b>؟</p>
+  <div class="choices" id="pics"></div>
+  <p class="msg" id="m2" role="status"></p>
+  <div class="row"><button class="help" id="help2" hidden>ساعديني</button><button class="go" id="toS3" disabled>التالي: أتواصل</button></div>
+</section>
+
+<section class="card" id="s3" hidden>
+  <h2>أتواصل بالكلمة</h2>
+  <div class="situation"><img id="sitImg" alt=""><span id="sitText"></span></div>
+  <p class="prompt" style="font-size:clamp(22px,5vw,30px)">ماذا تقولين؟</p>
+  <div class="choices sent" id="sents"></div>
+  <p class="msg" id="m3" role="status"></p>
+  <div class="row"><button class="help" id="help3" hidden>ساعديني</button><button class="go" id="toS4" disabled>النتيجة</button></div>
+</section>
+
+<section class="card" id="s4" hidden>
+  <h2>ملخص المحاولة</h2>
+  <table><thead><tr><th>المرحلة</th><th>المحاولات الخاطئة</th><th>المساعدة</th><th>النجوم</th></tr></thead><tbody id="sum"></tbody></table>
+  <p class="note">هكذا تُسجَّل المحاولات ونوع المساعدة. هذا نموذج توضيحي: لا تُحفظ أي بيانات.</p>
+  <div class="row"><button class="go" id="again">أعيدي النشاط</button><button class="go alt" id="next">كلمة أخرى</button></div>
+</section>
+</main>
+<footer>«أثر تواصل» – مبادرة تعليمية وتأهيلية · تصميم المنصة: أمل المطرود · الصور توضيحية من النسخة التجريبية</footer>
+<script>
+const W = [
+  { id: "water", word: "مَاء", img: "img/vocab-water.jpg", sit: "أنتِ عطشانة بعد الفسحة.", right: "أُرِيدُ مَاءً.", wrong: ["أُرِيدُ كِتَابًا.", "أَيْنَ القِطَّةُ؟"] },
+  { id: "cat", word: "قِطَّة", img: "img/vocab-cat.jpg", sit: "رأيتِ قطة صغيرة في ساحة المدرسة.", right: "هٰذِهِ قِطَّةٌ.", wrong: ["أُرِيدُ مَاءً.", "أَعْطِينِي الكِتَابَ."] },
+  { id: "book", word: "كِتَاب", img: "img/vocab-book.jpg", sit: "تحتاجين كتابك في الدرس.", right: "أَعْطِينِي الكِتَابَ.", wrong: ["هٰذِهِ قِطَّةٌ.", "أُرِيدُ مَاءً."] }
+];
+const $ = id => document.getElementById(id);
+const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
+const HELP = ["بدون مساعدة", "تلميح: بطاقة الكلمة", "نموذج: الإجابة موضحة"];
+let cur, log;
+function stepTo(n) {
+  [1, 2, 3, 4].forEach(i => $("s" + i).hidden = i !== n);
+  [...$("steps").children].forEach((li, i) => { li.className = i + 1 < n ? "done" : i + 1 === n ? "on" : ""; });
+  const f = $("s" + n).querySelector("h2"); f.tabIndex = -1; f.focus({ preventScroll: true });
+}
+function start(w) {
+  cur = w; log = { 2: { wrong: 0, help: 0 }, 3: { wrong: 0, help: 0 } };
+  [...$("words").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.id === w.id));
+  $("seeImg").src = w.img; $("seeImg").alt = "صورة " + w.word; $("seeWord").textContent = w.word;
+  $("askWord").textContent = "«" + w.word + "»";
+  const pics = shuffle(W.map(x => x));
+  $("pics").innerHTML = ""; pics.forEach(x => { const b = document.createElement("button"); b.dataset.ok = x.id === w.id; b.innerHTML = `<img src="${x.img}" alt="صورة">`; b.setAttribute("aria-label", "صورة " + (pics.indexOf(x) + 1)); b.onclick = () => pick(2, b); $("pics").appendChild(b); });
+  $("sitImg").src = w.img; $("sitText").textContent = w.sit;
+  $("sents").innerHTML = ""; shuffle([w.right, ...w.wrong]).forEach(s => { const b = document.createElement("button"); b.textContent = s; b.dataset.ok = s === w.right; b.onclick = () => pick(3, b); $("sents").appendChild(b); });
+  ["m2", "m3"].forEach(m => { $(m).textContent = ""; $(m).className = "msg"; });
+  ["help2", "help3"].forEach(h => $(h).hidden = true);
+  $("toS3").disabled = true; $("toS4").disabled = true;
+  stepTo(1);
+}
+function pick(step, b) {
+  const box = step === 2 ? $("pics") : $("sents"), m = $("m" + step);
+  if (box.dataset.done === "1") return;
+  if (b.dataset.ok === "true") {
+    b.classList.add("right"); box.dataset.done = "1";
+    m.textContent = "أحسنتِ!"; m.className = "msg ok";
+    $(step === 2 ? "toS3" : "toS4").disabled = false; $("help" + step).hidden = true;
+  } else {
+    log[step].wrong++; b.classList.add("faded", "shake");
+    m.textContent = "حاولي مرة أخرى."; m.className = "msg bad";
+    if (log[step].wrong >= 1) $("help" + step).hidden = false;
+  }
+}
+function help(step) {
+  const box = step === 2 ? $("pics") : $("sents");
+  log[step].help = Math.min(2, log[step].help + 1);
+  if (log[step].help === 1) {
+    $("m" + step).textContent = step === 2 ? "تلميح: تذكّري بطاقة الكلمة: " + cur.word : "تلميح: الموقف عن «" + cur.word + "».";
+    $("m" + step).className = "msg";
+  } else {
+    [...box.children].forEach(c => { if (c.dataset.ok === "true") c.classList.add("hint"); });
+    $("m" + step).textContent = "انظري إلى الإجابة المضيئة واختاريها."; $("help" + step).hidden = true;
+  }
+}
+function summary() {
+  const stars = h => "★".repeat(3 - h) + "☆".repeat(h);
+  $("sum").innerHTML = `<tr><td>أرى</td><td>—</td><td>—</td><td>—</td></tr>` +
+    [[2, "أفهم"], [3, "أتواصل"]].map(([s, n]) => `<tr><td>${n}</td><td>${log[s].wrong}</td><td>${HELP[log[s].help]}</td><td class="stars" aria-label="${3 - log[s].help} من 3">${stars(log[s].help)}</td></tr>`).join("");
+  stepTo(4);
+}
+W.forEach(w => { const b = document.createElement("button"); b.textContent = w.word; b.dataset.id = w.id; b.onclick = () => start(w); $("words").appendChild(b); });
+$("toS2").onclick = () => { $("pics").dataset.done = ""; stepTo(2); };
+$("toS3").onclick = () => { $("sents").dataset.done = ""; stepTo(3); };
+$("toS4").onclick = summary;
+$("help2").onclick = () => help(2); $("help3").onclick = () => help(3);
+$("again").onclick = () => start(cur);
+$("next").onclick = () => start(W[(W.indexOf(cur) + 1) % W.length]);
+start(W[0]);
+</script>
+</body>
+</html>
