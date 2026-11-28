@@ -1,0 +1,1452 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر «أثر تواصل»</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#F4F5F8;--panel:#FFFFFF;--edge:#D9C8F5;--edge2:#B9A6DC;--teal:#1F6E8C;--p:#7030A0;--p2:#5A2483;--lp:#BE88FE;--lpb:#EDE3FD;--text:#2E2A3D;--muted:#55506A;--ok:#E3F5EC;--okt:#145A37;--okb:#1E7A4C;--bad:#FBE7EA;--badt:#8A1F33;--badb:#A3243B;--font-body:"IBM Plex Sans Arabic","Tajawal",Tahoma,Arial,sans-serif;--font-head:"Tajawal","IBM Plex Sans Arabic",Tahoma,Arial,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.85;overflow-wrap:anywhere}
+main{max-width:1100px;margin:auto;padding:20px 18px 90px}
+h1{font-size:clamp(24px,4vw,40px);color:var(--teal);margin:6px 0 0;line-height:1.4}
+h2{color:var(--teal);line-height:1.5}
+h3{color:var(--p);margin:6px 0;line-height:1.5}
+.muted{color:var(--muted)}
+.sub{font-size:clamp(16px,2.2vw,20px);margin:4px 0 0;color:var(--p);font-weight:bold}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+/* الترويسة والشعارات */
+.brand{text-align:center}
+.sponsors{background:#fff;border:1px solid var(--edge);border-radius:16px;padding:8px 10px;overflow:hidden}
+.sponsors img{display:block;width:100%;height:auto;max-width:1000px;margin:auto}
+.dept{margin:8px 0 0;color:var(--muted);font-weight:bold;font-size:16px}
+.title-block{margin-top:14px;text-align:right}
+.ni-logo{display:block;width:min(340px,100%);height:auto;background:#fff;border:1px solid var(--edge);border-radius:14px;padding:6px 10px;margin:0 0 10px auto}
+@media (min-width:760px){.title-block{display:flex;align-items:center;gap:20px}.ni-logo{margin:0;order:2;flex:none}.title-block>div{flex:1}}
+
+/* أزرار عامة */
+button{cursor:pointer;border:1px solid var(--edge2);border-radius:14px;background:#fff;color:var(--text);padding:10px 18px;min-height:44px;font-size:16px;font-family:inherit;line-height:1.5}
+button:hover{border-color:var(--p);background:var(--lpb)}
+.btn,a.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;border:1px solid var(--edge2);border-radius:14px;background:#fff;color:var(--text);padding:10px 18px;min-height:52px;font-size:17px;font-family:inherit;font-weight:bold}
+a.btn:hover{border-color:var(--p);background:var(--lpb)}
+.btn-big{width:100%;min-height:58px;font-size:19px;font-weight:bold}
+.btn-main,button.btn-main{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn-main:hover{background:#185A73;border-color:#185A73;color:#fff}
+.btn-ai,a.btn-ai,button.btn-ai{background:var(--p);border-color:var(--p);color:#fff}
+.btn-ai:hover,a.btn-ai:hover{background:var(--p2);border-color:var(--p2);color:#fff}
+button:disabled,button:disabled:hover{cursor:not-allowed;background:#ECEAF2;color:var(--muted);border:1px dashed var(--edge2)}
+
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin-top:4px}
+.tools .btn{width:100%}
+.tools .btn.picked{outline:3px solid var(--teal);outline-offset:2px}
+.tools .btn.picked::after{content:" ✓"}
+
+.pane{display:none}.pane.active{display:block}
+.pane h2[tabindex]{outline-offset:6px}
+
+/* شريط الخطوات */
+.stepper{position:sticky;top:0;z-index:5;background:rgba(244,245,248,.97);margin:18px -18px 0;padding:10px 18px;border-bottom:1px solid var(--edge);box-shadow:0 4px 12px rgba(112,48,160,.06)}
+.stepper ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}
+.stepper button{width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;min-height:60px;font-size:16px;border-radius:12px;line-height:1.3;border-color:var(--edge)}
+.stepper .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--lpb);border:1px solid var(--lp);color:var(--p2);font-weight:bold;font-size:15px}
+.stepper button[aria-current="step"]{background:var(--p);color:#fff;border-color:var(--p);font-weight:bold}
+.stepper button[aria-current="step"] .n{background:#fff;color:var(--p);border-color:#fff}
+.stepper button.done .n{background:var(--okb);border-color:var(--okb);color:#fff}
+.extras{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px;font-size:15px}
+.extras button{font-size:15px;padding:6px 12px;border-radius:99px;border-color:var(--edge)}
+.extras button[aria-pressed="true"]{background:var(--p);color:#fff;border-color:var(--p);font-weight:bold}
+
+/* الاختيارات */
+.q{display:block;color:var(--p);font-weight:bold;font-size:18px;margin:18px 0 6px}
+.q:first-child{margin-top:0}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{min-height:48px;padding:8px 16px;border-radius:99px;font-size:17px;border-color:var(--edge)}
+.pick button[aria-pressed="true"]{background:var(--p);color:#fff;border-color:var(--p);font-weight:bold}
+.pick button[aria-pressed="true"]::before{content:"✓ "}
+select{min-height:50px;font-size:17px}
+
+/* بطاقة التحقق والتقييم */
+.chk{border:1px solid var(--edge);border-radius:14px;padding:12px;margin:10px 0;background:#fff}
+.chk p{margin:0 0 8px;font-weight:bold}
+.chk small{display:block;font-weight:normal;margin-top:2px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pair button{min-height:52px;font-size:17px;padding:8px 6px}
+.pair .ok[aria-pressed="true"]{background:var(--okb);border-color:var(--okb);color:#fff;font-weight:bold}
+.pair .no[aria-pressed="true"]{background:var(--badb);border-color:var(--badb);color:#fff;font-weight:bold}
+
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px;margin-top:12px}
+.next-row{margin-top:20px}
+.chosen-list{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none}
+.chosen-list li{background:var(--lpb);border:1px solid var(--lp);border-radius:99px;padding:2px 12px;font-size:15px;color:var(--p2)}
+.prompt-box{max-height:340px;overflow:auto}
+.note{font-size:15px;color:var(--muted);margin:8px 0 0}
+
+/* البطاقات بطابع شرائح العرض */
+.card{padding:22px;border:1px solid var(--edge);border-inline-start:4px solid var(--lp);background:var(--panel);border-radius:18px;margin:15px 0;box-shadow:0 2px 10px rgba(112,48,160,.06)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+label{display:block;color:var(--text);margin-top:10px;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--edge2);background:#fff;color:var(--text);font:16px/1.7 var(--font-body);margin-top:5px}
+select:disabled{background:#ECEAF2;color:var(--muted)}
+textarea{min-height:90px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;background:#FAF8FF;color:var(--text);padding:18px;border-radius:12px;border:1px solid var(--edge);font:15px/1.9 var(--font-body);direction:rtl;text-align:right;margin:10px 0 0;max-width:100%}
+small{color:var(--muted)}
+.pill{display:inline-block;background:var(--lpb);border:1px solid var(--lp);padding:4px 12px;border-radius:99px;color:var(--p2);font-size:14px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:16px 0 0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:#fff;border:1px solid var(--edge);border-radius:10px;padding:4px 10px;font-size:14px}
+.steps li::before{content:counter(s) ". ";color:var(--p);font-weight:bold}
+.elements{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.elements li{background:var(--lpb);border:1px solid var(--lp);border-radius:99px;padding:2px 12px;font-size:14px;color:var(--p2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chips button{padding:6px 14px;font-size:15px;border-radius:99px;border-color:var(--edge)}
+.chips button[aria-pressed="true"]{background:var(--p);color:#fff;border-color:var(--p);font-weight:bold}
+.lib{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:14px;align-items:start}
+.lib .card{margin:0}
+.lib .use{margin:6px 0 0;color:var(--muted)}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--teal);font-weight:bold;padding:6px 0;min-height:44px;display:flex;align-items:center}
+.copy-status{color:var(--okt);font-size:15px;font-weight:bold}
+.copy-status.warn{color:#7A4A00}
+.howto{padding-inline-start:22px;margin:6px 0}
+footer{margin-top:50px;border-top:1px solid var(--edge);padding-top:16px}
+/* الخطوط: Tajawal للعناوين والأزرار، وIBM Plex Sans Arabic للنص */
+h1,h2,h3,.q,.sub,summary,.score,.dept{font-family:var(--font-head);font-weight:700}
+h1{line-height:1.5}h2,h3{line-height:1.6}
+button,.btn,a.btn{font-family:var(--font-head);font-weight:700;line-height:1.6}
+.stepper button{line-height:1.5}
+.pick button,.chips button,.extras button{font-weight:500}
+.pick button[aria-pressed="true"],.chips button[aria-pressed="true"],.extras button[aria-pressed="true"]{font-weight:700}
+.options button{font-family:var(--font-body);font-weight:500}
+
+/* الإنسان يقود والتقنية تساند */
+.duo{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin:16px 0 6px}
+.duo .side{border-radius:17px;padding:16px 18px;border:1px solid var(--edge);background:#fff;border-inline-start:4px solid var(--teal)}
+.duo .side.ai{background:#FAF8FF;border-inline-start-color:var(--p)}
+.duo .side h3{margin:0 0 6px;font-size:18px}.duo .side ul{margin:0;padding-inline-start:20px}
+.duo .mid{display:flex;flex-direction:column;justify-content:center;align-items:center;color:var(--p2);font-weight:bold;text-align:center;font-size:14px;max-width:120px}
+.duo .mid b{font-size:30px;line-height:1}
+.ico{font-size:34px;line-height:1;display:block;margin-bottom:6px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:10px;padding:0;margin:12px 0 0;list-style:none;counter-reset:s}
+.flow li{counter-increment:s;position:relative;background:#fff;border:1px solid var(--edge);border-radius:14px;padding:12px 10px 10px;text-align:center;font-size:14px;line-height:1.6}
+.flow li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;margin:0 auto 6px;border-radius:50%;background:var(--p);color:#fff;font-weight:bold}
+.flow li .ico{font-size:24px;margin:0 0 4px}
+@media (max-width:700px){.duo{grid-template-columns:1fr}.duo .mid{max-width:none;flex-direction:row;gap:8px}.duo .mid b{transform:rotate(-90deg)}}
+
+/* بطاقة الفحص للطباعة */
+.check-list label{font-weight:normal;display:flex;gap:10px;align-items:flex-start;margin-top:12px;min-height:44px}
+.check-list input{width:auto;margin-top:7px;flex:none;inline-size:22px;block-size:22px;accent-color:var(--p)}
+
+.credit{font-size:13px;color:var(--muted)}
+@media (max-width:520px){main{padding:12px 16px 70px}.stepper{margin-inline:-16px;padding:8px 16px}.stepper button{font-size:15px}.card{padding:16px}pre{padding:12px;font-size:14px}h1{font-size:24px}.sponsors{padding:6px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* إضافات مختبر الركن */
+.calm{border-inline-start-color:var(--teal);background:#F3FAFB}
+.calm h3{color:var(--teal);margin-top:0}
+#parentHelpLib .to-lib{display:none}
+#activityWrap .q{margin-top:18px}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px;margin:12px 0 6px}
+.part{background:#FAF8FF;border:1px solid var(--edge);border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.75}
+.part b{display:block;color:var(--p);font-family:var(--font-head);font-size:17px}
+.part span{display:block}
+.part em{display:block;font-style:normal;color:var(--muted);font-size:14px;margin-top:2px}
+.lib .lib-tools{margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(min(110px,100%),1fr))}
+.lib .lib-tools .btn{min-height:44px;font-size:15px;padding:6px 8px}
+#advTools{margin-bottom:6px}
+footer p{margin:4px 0}
+footer .owner{color:var(--p2);font-weight:bold}
+</style>
+</head>
+<body>
+<main>
+<header class="brand">
+<div class="sponsors"><img src="data:image/webp;base64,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" width="1400" height="133" alt="شعارات الجهات المشاركة: وزارة التعليم، ومجلس المنطقة الشرقية للمسؤولية الاجتماعية (EPCSR)، وواحة الملك سلمان للعلوم، ومؤسسة الرياض الخيرية للعلوم، وهيئة تطوير المنطقة الشرقية، وعام الذكاء الاصطناعي 2026"></div>
+<p class="dept">الإدارة العامة للتعليم بالمنطقة الشرقية</p>
+<div class="title-block">
+<img class="ni-logo" src="data:image/webp;base64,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" width="770" height="170" alt="شعار: الذكاء الطبيعي يقود الذكاء الاصطناعي — NI.Cognify.AI، شغف وانطلاق">
+<div>
+<h1>مختبر «أثر تواصل»</h1>
+<p class="sub">هدية ركن أثر تواصل – الذكاء الطبيعي يقود الذكاء الاصطناعي</p>
+<p class="muted">اصنع نشاطًا تفاعليًا أو منصة تعليمية صغيرة أو عرضًا لدرسك أو قصة لطفلك — بالنقر فقط. إعداد: أخصائية علاج اضطرابات النطق واللغة أمل سلمان المطرود</p>
+<p class="pill">دون تسجيل ودون جمع بيانات — اختياراتك تبقى في جهازك</p>
+</div>
+</div>
+</header>
+
+<template id="parentHelpTpl">
+<div class="card calm" role="note" aria-label="ابدأ بهدوء: دليل سريع لولي الأمر">
+<h3><span aria-hidden="true">🌿</span> ابدأ بهدوء — دليل سريع لولي الأمر</h3>
+<ol class="howto">
+<li><b>اختر بالنقر فقط:</b> «المادة» و«المرحلة» هما مادة طفلك وصفّه، و«المهارة أو الدرس» ما يصعب عليه أو ما تريد مراجعته معه، و«مستوى الدعم» مقدار المساعدة التي يحتاجها (صور، أو لغة أبسط، أو تلميحات).</li>
+<li><b>أين ألصق البرومبت؟</b> في الخطوة الثانية اضغط زر أداة مثل ChatGPT أو Claude أو Copilot أو Gemini؛ تُفتح في صفحة جديدة ويُنسخ البرومبت تلقائيًا. إن لم يظهر النص في خانة الكتابة فاضغط في الخانة مطولًا واختر «لصق»، ثم اضغط زر الإرسال.</li>
+<li><b>خصوصية طفلك:</b> لا تكتب اسمه الحقيقي ولا صورته ولا بياناته؛ استخدم اسمًا مستعارًا مثل «بطلي الصغير».</li>
+<li><b>النتيجة لم تعجبك؟</b> اكتب للأداة جملة قصيرة مثل: «اجعلها أقصر» أو «اجعلها أسهل» أو «كبّر الأزرار» أو «أضف صورًا».</li>
+<li><b>اقرأها أنت أولًا:</b> اقرأ القصة أو جرّب النشاط بنفسك قبل أن تعطيه لطفلك.</li>
+</ol>
+<p class="to-lib" style="margin:6px 0 0"><button type="button" data-libcat="family" data-go="library">برومبتات جاهزة للأسرة</button></p>
+</div>
+</template>
+
+<div id="flowTop"></div>
+<nav class="stepper" aria-label="خطوات المختبر">
+<ol>
+<li><button type="button" id="nav-s1" data-go="s1" aria-current="step"><span class="n" aria-hidden="true">1</span>اختر</button></li>
+<li><button type="button" id="nav-s2" data-go="s2"><span class="n" aria-hidden="true">2</span>أنشئ</button></li>
+<li><button type="button" id="nav-s3" data-go="s3"><span class="n" aria-hidden="true">3</span>تحقّق</button></li>
+</ol>
+</nav>
+<div class="extras" role="group" aria-label="مواد مساندة">
+<span class="muted">مواد مساندة:</span>
+<button type="button" data-go="library" aria-pressed="false">مكتبة البرومبتات</button>
+<button type="button" data-go="builder" aria-pressed="false">صانع برومبت بالكتابة</button>
+<button type="button" data-go="check" aria-pressed="false">بطاقة فحص للطباعة</button>
+<button type="button" data-go="method" aria-pressed="false">الإنسان يقود</button>
+</div>
+
+<!-- ===== الخطوة 1: اختر ===== -->
+<section id="s1" class="pane active" aria-labelledby="h-s1">
+<h2 id="h-s1" tabindex="-1">1. اختر ما تريد صنعه</h2>
+<p class="muted">اضغط على الخيارات فقط، ويُكتب البرومبت (طلبك للذكاء الاصطناعي) تلقائيًا. تفضّل برومبتًا جاهزًا؟ <button type="button" data-go="library" class="btn">افتح مكتبة البرومبتات</button></p>
+<div class="card">
+<span class="q" id="l-role">من أنت؟</span>
+<div class="pick" id="pRole" role="group" aria-labelledby="l-role"></div>
+<div id="parentHelpS1" hidden></div>
+<span class="q" id="l-output">ماذا تريد من الذكاء الاصطناعي؟</span>
+<div class="pick" id="pOutput" role="group" aria-labelledby="l-output"></div>
+<p id="outDesc" class="note" aria-live="polite"></p>
+<span class="q" id="l-subject">المادة</span>
+<div class="pick" id="pSubject" role="group" aria-labelledby="l-subject"></div>
+<span class="q" id="l-stage">المرحلة</span>
+<div class="pick" id="pStage" role="group" aria-labelledby="l-stage"></div>
+<label class="q" for="skill">المهارة أو الدرس</label>
+<select id="skill"></select>
+<div id="otherWrap" hidden>
+<label for="otherSkill">اكتب المهارة أو الدرس باختصار (اختياري، دون أسماء)</label>
+<input id="otherSkill" maxlength="60" autocomplete="off" placeholder="مثال: التمييز بين الظل والانعكاس">
+</div>
+<div id="activityWrap">
+<span class="q" id="l-activity">نوع النشاط</span>
+<div class="pick" id="pActivity" role="group" aria-labelledby="l-activity"></div>
+</div>
+<span class="q" id="l-count">عدد المهام</span>
+<div class="pick" id="pCount" role="group" aria-labelledby="l-count"></div>
+<span class="q" id="l-support">مستوى الدعم</span>
+<div class="pick" id="pSupport" role="group" aria-labelledby="l-support"></div>
+</div>
+<p id="s1Status" class="note" role="status" aria-live="polite"></p>
+<details>
+<summary>معاينة البرومبت أثناء الاختيار</summary>
+<pre id="promptLive" class="prompt-box" tabindex="-1" aria-label="معاينة البرومبت"></pre>
+</details>
+<div class="next-row"><button type="button" class="btn-main btn-big" data-go="s2">التالي: أنشئ بالذكاء الاصطناعي ←</button></div>
+</section>
+
+<!-- ===== الخطوة 2: أنشئ ===== -->
+<section id="s2" class="pane" aria-labelledby="h-s2">
+<h2 id="h-s2" tabindex="-1">2. أنشئ بالذكاء الاصطناعي</h2>
+<div class="card">
+<p class="muted" style="margin:0">اختياراتك:</p>
+<ul class="chosen-list" id="chosenList"></ul>
+<p style="margin:8px 0 0"><button type="button" data-go="s1">تعديل الاختيارات</button></p>
+</div>
+<ol class="howto">
+<li>اختر أداة الذكاء الاصطناعي التي تفضّلها؛ تُفتح في تبويب جديد ويُنسخ البرومبت أيضًا.</li>
+<li>إن لم يظهر البرومبت في خانة الكتابة فالصقه (على الجوال: اضغط مطولًا ثم «لصق»)، ثم اضغط زر الإرسال.</li>
+<li id="outHint"></li>
+</ol>
+<span class="q" id="l-tools">افتح البرومبت في:</span>
+<div class="tools" id="tools" role="group" aria-labelledby="l-tools"></div>
+<p id="builtStatus" class="copy-status" role="status" aria-live="polite"></p>
+<p class="note">قد تحتاج إلى الضغط على زر الإرسال بعد فتح الأداة، وقد تطلب بعض الأدوات تسجيل الدخول فيها هي لا في هذه الصفحة. لا يصل البرومبت إلى أي أداة إلا بضغطك.</p>
+<div class="actions"><button type="button" class="btn" id="copyBuilt">نسخ البرومبت فقط</button></div>
+<div class="card">
+<h3>بعد النتيجة اكتب للأداة مثلًا:</h3>
+<ul class="elements" id="nextIdeas"></ul>
+</div>
+<details open>
+<summary>البرومبت الذي سيُرسَل</summary>
+<pre id="promptOutput" class="prompt-box" tabindex="-1" aria-label="البرومبت الناتج"></pre>
+</details>
+<p><small>استخدم أداة ذكاء اصطناعي موثوقة (وتسمح بها جهة عملك إن كنت تستخدمها في العمل)، ولا تُدخل أسماء حقيقية لطلاب أو أطفال ولا بياناتهم. ما ينتجه الذكاء الاصطناعي مسودة تراجعها وتعتمدها أنت.</small></p>
+<div class="next-row"><button type="button" class="btn-main btn-big" data-go="s3">التالي: تحقّق قبل الاستخدام ←</button></div>
+</section>
+
+<!-- ===== الخطوة 3: تحقّق ===== -->
+<section id="s3" class="pane" aria-labelledby="h-s3">
+<h2 id="h-s3" tabindex="-1">3. تحقّق قبل الاستخدام</h2>
+<p class="muted">خطوة اختيارية: جرّب ما أنتجه الذكاء الاصطناعي، ثم احكم على كل بند بنقرة. لا تُرسَل إجاباتك إلى أي جهة.</p>
+<div id="checks"></div>
+<div class="card">
+<h3>بند يحتاج تحسينًا؟ اكتب للأداة جملة قصيرة مثل:</h3>
+<ul class="elements"><li>«صحّح هذه المعلومة: …»</li><li>«اجعل التعليمات أقصر وأوضح»</li><li>«كبّر الأزرار والخط»</li><li>«أضف تغذية راجعة تشرح سبب الخطأ»</li><li>«أصلح الزر الذي لا يعمل دون تغيير التصميم»</li></ul>
+</div>
+<p class="note">أي محتوى علاجي (نطق ولغة) أو بلغة الإشارة السعودية يراجعه مختص مؤهل قبل استخدامه مع المتعلمين أو الأطفال.</p>
+<p id="s3Status" class="note" role="status" aria-live="polite"></p>
+<div class="actions">
+<button type="button" class="btn-main btn-big" data-go="s1">اصنع شيئًا آخر ←</button>
+<button type="button" class="btn btn-big" data-go="library">تصفّح مكتبة البرومبتات</button>
+</div>
+<div class="next-row"><button type="button" id="resetAll">مسح اختياراتي والبدء من جديد</button></div>
+</section>
+
+
+<section id="library" class="pane" aria-labelledby="h-library">
+<p class="noprint"><button type="button" data-back="1">→ العودة إلى المختبر</button></p>
+<h2 id="h-library" tabindex="-1">مكتبة البرومبتات</h2>
+<div class="card">
+<h3>طريقة الاستخدام</h3>
+<p class="muted" style="margin:0">البرومبت هو الطلب الذي تكتبه للذكاء الاصطناعي. كل برومبت في هذه المكتبة مبني من سبعة أجزاء؛ كلما وضح كل جزء جاءت النتيجة أدق:</p>
+<div class="parts" role="list" aria-label="أجزاء البرومبت السبعة">
+<div class="part" role="listitem"><b>1. الدور</b><span>من تريد أن يكون الذكاء الاصطناعي؟</span><em>مثال: «أنت معلم خبير ومصمم ألعاب تعليمية».</em></div>
+<div class="part" role="listitem"><b>2. المهمة</b><span>ماذا يصنع لك بالضبط، خطوة خطوة؟</span><em>مثال: «اصنع لعبة من 8 أسئلة، لكل سؤال 3 صور».</em></div>
+<div class="part" role="listitem"><b>3. السياق</b><span>أين ومتى سيُستخدم، وعن أي موضوع؟</span><em>مثال: «درس الحيوانات، في الصف أو البيت، 10 دقائق».</em></div>
+<div class="part" role="listitem"><b>4. الجمهور</b><span>لمن هو؟ وصف عام دون أسماء.</span><em>مثال: «طفل عمره 7 سنوات يحتاج صورًا ولغة بسيطة».</em></div>
+<div class="part" role="listitem"><b>5. الهدف</b><span>ماذا نريد أن يتعلم، وكيف نعرف أنه تعلّم؟</span><em>مثال: «أن يختار الإجابة الصحيحة في 6 من 8 أسئلة».</em></div>
+<div class="part" role="listitem"><b>6. القيود</b><span>الشروط التي لا يتجاوزها.</span><em>مثال: «لا أسماء حقيقية، ولا صور محمية، وأزرار كبيرة».</em></div>
+<div class="part" role="listitem"><b>7. الأسلوب</b><span>اللغة وشكل الرد المطلوب.</span><em>مثال: «عربية بسيطة مشكولة، والملف كاملًا في كتلة كود واحدة».</em></div>
+</div>
+<h3>كيف أستخدم بطاقة؟</h3>
+<ol class="howto">
+<li>اختر التصنيف (مثل «للأسرة» أو «التربية الخاصة») أو ابحث بكلمة.</li>
+<li>افتح «عرض النص كاملًا»، وانظر إلى ما بين [أقواس مربعة]: هذه خانات تملؤها أنت بما يناسب درسك أو طفلك، دون أسماء أو بيانات حقيقية.</li>
+<li>اضغط «نسخ البرومبت» أو زر أداة (ChatGPT أو Claude أو Copilot أو Gemini)؛ يُنسخ البرومبت وتُفتح الأداة.</li>
+<li>الصقه في خانة الكتابة، واستبدل ما بين [ ] قبل الإرسال، ثم اضغط إرسال.</li>
+<li>جرّب الناتج وراجعه في خطوة «تحقّق»، واطلب تحسينًا بجملة قصيرة. أنت المسؤول عن اعتماده.</li>
+</ol>
+</div>
+<div class="noprint">
+<label for="libSearch">ابحث في البرومبتات</label>
+<input id="libSearch" type="search" placeholder="مثال: قصة، صوت، باوربوينت، ثلاثي الأبعاد، طفلي" autocomplete="off">
+<div class="chips" id="libChips" role="group" aria-label="تصفية حسب التصنيف"></div>
+<p id="libCount" class="muted" role="status" aria-live="polite"></p>
+</div>
+<div id="parentHelpLib" hidden></div>
+<div id="libList" class="lib"></div>
+</section>
+
+<section id="builder" class="pane" aria-labelledby="h-builder">
+<p class="noprint"><button type="button" data-back="1">→ العودة إلى المختبر</button></p>
+<h2 id="h-builder" tabindex="-1">اصنع برومبتًا منظمًا في أقل من دقيقة</h2>
+<p class="muted">نسخة بالكتابة الحرة لمن يريد التحكم في كل حقل (الخطوات 1–3 أعلاه تكفي بالنقر فقط). عدّل الحقول، فيتحدّث البرومبت مباشرة بالعناصر السبعة نفسها المستخدمة في المكتبة:</p>
+<ul class="elements" aria-label="عناصر البرومبت السبعة"><li>الدور</li><li>المهمة</li><li>السياق</li><li>الجمهور</li><li>الهدف</li><li>القيود</li><li>الأسلوب</li></ul>
+<div class="grid">
+<div><label for="advUser">من سيستخدمه؟</label><select id="advUser"><option value="teacher">معلم/ة</option><option value="special">أخصائي/ة تربية خاصة</option><option value="parent">ولي أمر (الأسرة)</option><option value="student">طالب/ة جامعي/ة أو متدرب/ة</option><option value="other">أخرى</option></select></div>
+<div><label for="advTopic">المادة / الموضوع</label><input id="advTopic" value="دورة حياة الفراشة"></div>
+<div><label for="advGrade">الصف أو المرحلة</label><input id="advGrade" value="الصف الثالث الابتدائي"></div>
+<div><label for="advLearners">وصف المتعلمين أو الطفل (دون أسماء)</label><input id="advLearners" value="متعلمون صم وضعاف سمع، مستوى قراءة مبتدئ"></div>
+<div><label for="advActivity">شكل النشاط</label><select id="advActivity"><option>اختيار من متعدد</option><option>ترتيب وتسلسل</option><option>مطابقة بالنقر</option><option>تصنيف إلى مجموعات</option><option>بطاقات تعليمية قلّابة</option><option>تحدٍّ جماعي قصير</option></select></div>
+<div><label for="advCount">عدد الأسئلة أو المهام</label><select id="advCount"><option>5</option><option>4</option><option>6</option><option>8</option></select></div>
+<div><label for="advSupport">مستوى الدعم</label><select id="advSupport"><option>صور وتعليمات قصيرة</option><option>نصوص مبسطة</option><option>تلميحات متدرجة</option><option>نسخة بصرية أولًا للصم وضعاف السمع</option><option>تعليمات مكتوبة مع ترجمة نصية لأي صوت</option></select></div>
+<div><label for="advOutType">نوع المخرج</label><select id="advOutType"><option value="html">صفحة ويب تفاعلية في ملف HTML واحد</option><option value="app">تطبيق مصغّر في أداة لبناء التطبيقات</option><option value="plan">مخطط نشاط للتنفيذ (دون كود)</option></select></div>
+</div>
+<div class="row"><button type="button" class="btn-main" id="advMakeBtn">إنشاء البرومبت</button><button type="button" id="advCopyBuilt">نسخ البرومبت</button></div>
+<span class="q" id="l-advTools">افتح البرومبت في:</span>
+<div class="tools" id="advTools" role="group" aria-labelledby="l-advTools"></div>
+<p id="advBuiltStatus" class="copy-status" role="status" aria-live="polite"></p>
+<pre id="advPromptOutput" tabindex="-1" aria-label="البرومبت الناتج"></pre>
+<p><small>هذه الصفحة تولّد نص الطلب فقط، ولا يصل إلى أي أداة إلا بضغطك. استخدم أداة ذكاء اصطناعي موثوقة، وراجع المخرج قبل استخدامه.</small></p>
+</section>
+
+<section id="check" class="pane" aria-labelledby="h-check">
+<p class="noprint"><button type="button" data-back="1">→ العودة إلى المختبر</button></p>
+<h2 id="h-check" tabindex="-1">بطاقة فحص المنتج قبل استخدامه</h2>
+<p class="muted">نسخة للطباعة أو الحفظ PDF. بنود التحقق السريعة في الخطوة 3 «تحقّق» أعلاه، وهذه البطاقة تضيف بنودًا قبل الاستخدام الفعلي مع المتعلمين أو الأطفال.</p>
+<label for="prodName">اسم المنتج أو النشاط</label><input id="prodName" placeholder="مثال: نشاط ترتيب مراحل دورة حياة الفراشة">
+<div class="card check-list" id="checklist">
+<label><input type="checkbox"> <span>الهدف التعليمي قابل للملاحظة والقياس، والنشاط يقيسه فعلًا</span></label>
+<label><input type="checkbox"> <span>الإجابات والتغذية الراجعة دقيقة علميًا ولغويًا</span></label>
+<label><input type="checkbox"> <span>جميع الأزرار والانتقالات وإعادة المحاولة تعمل</span></label>
+<label><input type="checkbox"> <span>اللغة العربية صحيحة والتشكيل في موضعه والاتجاه من اليمين إلى اليسار</span></label>
+<label><input type="checkbox"> <span>النشاط يناسب قدرات المتعلمين وإمكانية الوصول، ولا يعتمد على الصوت وحده</span></label>
+<label><input type="checkbox"> <span>جرّبته على الجوال والحاسوب</span></label>
+<label><input type="checkbox"> <span>لا بيانات شخصية للطلاب، ولا صور أو مقاطع أو أصوات غير مرخّصة</span></label>
+<label><input type="checkbox"> <span>راجعتُ المخرج بنفسي واعتمدته، وأي محتوى بلغة الإشارة راجعه مختص مؤهل</span></label>
+</div>
+<label for="improve">تحسين واحد ألتزم به قبل الاستخدام</label>
+<textarea id="improve" placeholder="مثال: تكبير الأزرار وإضافة تلميح عند المحاولة الثانية"></textarea>
+<div class="row noprint"><button type="button" id="printBtn">طباعة / حفظ البطاقة PDF</button></div>
+</section>
+
+<section id="method" class="pane" aria-labelledby="h-method">
+<p class="noprint"><button type="button" data-back="1">→ العودة إلى المختبر</button></p>
+<h2 id="h-method" tabindex="-1">الإنسان يقود والتقنية تساند</h2>
+<div class="duo noprint" role="group" aria-label="الإنسان يقود والتقنية تساند">
+<div class="side"><span class="ico" aria-hidden="true">🧑‍🏫</span><h3>الإنسان يقود</h3><ul><li>يحدّد الاحتياج والهدف</li><li>يوجّه الأداة بطلب واضح</li><li>يراجع ويعتمد</li></ul></div>
+<div class="mid" aria-hidden="true"><b>⟵</b>يوجّه<br>ويراجع</div>
+<div class="side ai"><span class="ico" aria-hidden="true">✨</span><h3>التقنية تساند</h3><ul><li>تقترح أفكارًا ومسودات</li><li>تنتج نشاطًا تفاعليًا مصغّرًا</li><li>تعدّل حسب الملاحظات</li></ul></div>
+</div>
+<h3>خطوات المنهجية</h3>
+<ol class="flow noprint" aria-label="خطوات المنهجية">
+<li><span class="ico" aria-hidden="true">🔎</span>احتياج تعلّم حقيقي</li><li><span class="ico" aria-hidden="true">🎯</span>هدف قابل للقياس</li><li><span class="ico" aria-hidden="true">🧭</span>توجيه أداة الذكاء الاصطناعي</li><li><span class="ico" aria-hidden="true">🧩</span>نشاط تفاعلي مصغّر</li><li><span class="ico" aria-hidden="true">🧪</span>تجربة واختبار</li><li><span class="ico" aria-hidden="true">✅</span>مراجعة بالبطاقة</li><li><span class="ico" aria-hidden="true">🔁</span>تحسين مرة واحدة على الأقل</li>
+</ol>
+</section>
+<footer class="muted">
+<p class="owner">تصميم المنصة: أمل المطرود</p>
+<p>© ١٤٤٨هـ جميع الحقوق محفوظة للمصممة أمل سلمان المطرود – أخصائية علاج اضطرابات النطق واللغة</p>
+<p>هدية ركن «أثر تواصل» في مهرجان واحة الملك سلمان للعلوم. الصفحة لا تجمع بيانات ولا ترسلها؛ تُحفظ اختياراتك في متصفحك فقط، ولا تُفتح أي أداة ذكاء اصطناعي إلا بضغطك.</p>
+</footer>
+</main>
+
+<script>
+'use strict';
+var $ = function (id) { return document.getElementById(id); };
+
+/* ---------- النسخ مع بدائل تعمل داخل الإطارات المعزولة ---------- */
+function legacyCopy(text) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.setAttribute('aria-hidden', 'true');
+  ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none';
+  document.body.appendChild(ta);
+  var ok = false;
+  try { ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+function selectVisible(el) {
+  var d = el.closest('details'); if (d) d.open = true;
+  try {
+    var r = document.createRange(); r.selectNodeContents(el);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  } catch (e) {}
+  el.focus();
+}
+function copyText(text, visibleEl, statusEl, btn, okMsg) {
+  function done() {
+    statusEl.classList.remove('warn');
+    statusEl.textContent = okMsg || '✓ تم النسخ. الصقه في الأداة ثم استبدل ما بين [ ].';
+    if (btn) btn.focus();
+  }
+  function manual() {
+    if (legacyCopy(text)) { done(); return; }
+    selectVisible(visibleEl);
+    statusEl.classList.add('warn');
+    statusEl.textContent = 'تعذّر النسخ التلقائي. النص محدّد الآن: اضغط Ctrl+C (أو ⌘+C)، وعلى الجوال اضغط مطولًا ثم «نسخ».';
+  }
+  statusEl.textContent = '';
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, manual);
+      return;
+    }
+  } catch (e) {}
+  manual();
+}
+/* ---------- بناء البرومبتات بالعناصر السبعة:
+   الدور، المهمة، السياق، الجمهور، الهدف، القيود، الأسلوب ---------- */
+/* حماية الاسم: يُضاف هذا السطر في آخر كل برومبت يُنسخ أو يُفتح */
+var SIGN = '\n\n(برومبت من مختبر «أثر تواصل» – تصميم أمل سلمان المطرود)';
+function commonFor(rev) {
+  return [
+    'لا تستخدم أسماء طلاب أو أطفال حقيقيين أو صورهم أو أصواتهم أو أي بيانات شخصية أو صحية عنهم؛ استخدم أسماء وهمية أو مستعارة عند الحاجة.',
+    'احترم حقوق استخدام الصور والمقاطع والأصوات والخطوط: لا تقترح وسيطًا محميًا أو مجهول المصدر، واذكر نوع الإذن أو الترخيص المطلوب لأي وسيط تقترحه.',
+    'ما تقدّمه مسودة يراجعها ' + rev + ' ويعتمدها قبل الاستخدام، فلا تقدّمها على أنها نهائية.',
+    'إذا نقصتك معلومة فافترض أبسط افتراض معقول، واذكر افتراضاتك في سطر واحد أول الرد، ثم أكمل المهمة كاملة دون أن تتوقف للسؤال.'
+  ];
+}
+var STYLE = 'عربية فصحى واضحة بإملاء صحيح، وتشكيل على مفردات التعلّم وعلى كل كلمة قد تُقرأ خطأً، وجمل قصيرة، ونبرة مهنية داعمة، وعناوين مرقّمة وجداول حيث تفيد.';
+var FAMILY_STYLE = 'عربية بسيطة ودافئة يفهمها ولي أمر غير متخصص، بجمل قصيرة، وتشكيل الكلمات الصعبة، ودون مصطلحات تقنية؛ وإن لزمت خطوة تقنية فاشرحها خطوة خطوة.';
+function checkCommon(rev) {
+  return [
+    'لا توجد أي بيانات شخصية حقيقية، والإملاء والتشكيل صحيحان.',
+    'اختم بقائمة عنوانها «يتحقق منه ' + rev + ' قبل الاستخدام» من 3 إلى 5 بنود.'
+  ];
+}
+var AUD = '[وصف المتعلمين دون أسماء، مثل: طالبات صم وضعيفات سمع في الصف الأول المتوسط، مستوى القراءة مبتدئ]. مستوى الدعم مستقل عن العمر والصف.';
+var SSL = 'لا تخترع إشارات بلغة الإشارة السعودية ولا تصف حركاتها ولا تولّدها آليًا؛ ضع علامة [مكان مقطع لغة الإشارة] فقط، ويُسجَّل المحتوى الإشاري أو يُراجَع من مترجم/مترجمة مؤهل بلغة الإشارة السعودية قبل الاستخدام.';
+
+var WEB_BASE = [
+  'ملف HTML واحد مكتمل يضم CSS وJavaScript داخله، ويعمل بفتحه مباشرة في المتصفح دون إنترنت.',
+  'لا مكتبات أو أطر عمل خارجية، ولا روابط لخطوط أو صور أو مكتبات من الإنترنت؛ استخدم رموزًا تعبيرية أو رسومات SVG مضمّنة عند الحاجة.',
+  'واجهة عربية من اليمين إلى اليسار (lang="ar" dir="rtl") بخط النظام، ونص لا يقل عن 20px، وأزرار كبيرة لا يقل ارتفاعها عن 48px وكلها عناصر <button> حقيقية.',
+  'تباين ألوان عالٍ، وإطار تركيز ظاهر، وتشغيل كامل بلوحة المفاتيح، ولا تمرير أفقي على شاشة عرضها 360px.',
+  'لا يجمع أي بيانات ولا يرسلها، ولا يستخدم localStorage أو ملفات تعريف الارتباط أو نماذج تسجيل.',
+  'ضع المحتوى في مصفوفة بيانات واضحة أعلى السكربت مع تعليق عربي، ليعدّلها المعلم/المعلمة دون لمس بقية الكود.'
+];
+var WEB_PLAY = [
+  'تغذية راجعة فورية مكتوبة داخل منطقة aria-live لا تعتمد على اللون أو الصوت وحدهما، ومؤشر تقدم (مثل: 2 من 5)، وإمكانية إعادة المحاولة، ونتيجة ختامية، وزر «ابدأ من جديد».'
+];
+var WEB_OUT = 'أولًا: سطر الافتراضات. ثانيًا: الملف كاملًا في كتلة كود واحدة دون اختصار ودون «...». ثالثًا: طريقة التشغيل في سطرين (احفظه باسم activity.html وافتحه في المتصفح). رابعًا: قائمة التحقق للمعلم/المعلمة.';
+var WEB_CHECK = [
+  'كل إجابة صحيحة في البيانات مطابقة للمحتوى العلمي، ولكل خطأ متوقع تغذية راجعة تشرح السبب.',
+  'تتبّعت الكود خطوة خطوة: كل زر يعمل، والنتيجة تُحسب صحيحًا، و«ابدأ من جديد» يصفّر كل شيء، ولا أخطاء في وحدة التحكم.',
+  'لا يحتوي الملف أي رابط خارجي يبدأ بـ http.'
+];
+var APP_LIMITS = [
+  'بيانات تجريبية وهمية فقط، معلَنة داخل الواجهة بشارة «بيانات تجريبية»، دون قاعدة بيانات حقيقية أو تسجيل دخول أو جمع بيانات في هذه المرحلة.',
+  'واجهة عربية من اليمين إلى اليسار، بأزرار كبيرة وتباين عالٍ، تعمل على الجوال والحاسوب وبلوحة المفاتيح، ولا تعتمد على الصوت وحده.',
+  'لا تضف مزايا لم تُطلب، ولا خدمات مدفوعة أو مفاتيح API خارجية.'
+];
+var VID_ACCESS = [
+  'ترجمة نصية مكتوبة (captions) لكل كلام وكل صوت مهم في كل اللقطات، بخط كبير وتباين عالٍ، ولا تغطي فم المتحدث.',
+  'إن ظهر متحدث: لقطة أمامية متوسطة قريبة يظهر فيها الوجه والفم بوضوح، بإضاءة أمامية متساوية وخلفية هادئة وكلام بسرعة طبيعية.',
+  'إن أُضيف مترجم/مترجمة لغة إشارة: إطار ثابت في جانب الشاشة لا يقل عن ربع ارتفاعها، لا يغطيه نص أو رسم، ويسجّله مترجم مؤهل ويُراجَع، ولا يُولَّد بالذكاء الاصطناعي.',
+  'كل معلومة أساسية تظهر مكتوبة أو مصوّرة على الشاشة ولا تعتمد على الصوت وحده.'
+];
+var BOOK = 'هذه صفحة من كتاب [المادة] للصف [ ]، الدرس [ ]، الصفحة [رقم الصفحة]:\n"""\n[الصق نص الصفحة هنا]\n"""';
+var SHARE_LIMITS = [
+  'لا تذكر أو تشترط خدمة استضافة بعينها؛ صِف الخطوات بلغة عامة تنطبق على أي خدمة استضافة مواقع تسمح جهة العمل باستخدامها.',
+  'الملف لا يحتوي بيانات طلاب ولا نماذج تجمع بيانات ولا روابط خارجية، ولا يتطلب تسجيل دخول للمتعلمين.',
+  'لا تطلب مني كلمات مرور أو مفاتيح؛ أنا من يتولى إنشاء الحساب ورفع الملف.'
+];
+
+function bullets(a) { return a.map(function (x) { return '- ' + x; }).join('\n'); }
+function build(p) {
+  var rev = p.rev || 'المعلم/المعلمة';
+  return [
+    'الدور:\n' + p.role,
+    'المهمة:\n' + p.task,
+    'السياق:\n' + p.context,
+    'الجمهور:\n' + (p.aud || AUD),
+    'الهدف:\n' + (p.goal || '[الهدف القابل للقياس، مثل: أن تجيب المتعلمة إجابة صحيحة في 4 من 5 مهام على الأقل].'),
+    'القيود:\n' + bullets((p.limits || []).concat(commonFor(rev))),
+    'الأسلوب:\n' + (p.style || STYLE) +
+      '\nشكل المخرج: ' + p.output +
+      '\nقبل التسليم راجع ردّك وأصلح ما يلزم:\n' + bullets((p.check || []).concat(checkCommon(rev)))
+  ].join('\n\n') + SIGN;
+}
+
+var CATS = [
+  ['family', 'للأسرة'],
+  ['special', 'التربية الخاصة'],
+  ['lesson', 'عروض وكتب ومنصات للدرس'],
+  ['web', 'نشاط ويب تفاعلي'],
+  ['app', 'تطبيق مصغّر لأدوات بناء التطبيقات'],
+  ['story', 'قصة تعليمية'],
+  ['video', 'مقطع تعليمي قصير'],
+  ['motion', 'صفحة كتاب إلى موشن جرافيك'],
+  ['adapt', 'التكييف والفروق الفردية وإمكانية الوصول'],
+  ['review', 'مراجعة وتحسين'],
+  ['share', 'نشر النشاط ومشاركته برابط']
+];
+
+var WEB_ROLE = 'أنت مصمم تعليمي ومطوّر واجهات ويب متمرّس في الأنشطة العربية الميسّرة الوصول.';
+var FAM = 'ولي الأمر';
+var SPEC = 'الأخصائي/الأخصائية';
+var HOME_WEB = [
+  'ملف HTML واحد يضم CSS وJavaScript، دون مكتبات أو روابط خارجية، ويعمل على الجوال دون تمرير أفقي.',
+  'واجهة عربية من اليمين إلى اليسار، بخط كبير لا يقل عن 20px، وأزرار كبيرة جدًا، وألوان هادئة، ولا إعلانات ولا نماذج تطلب بيانات.'
+];
+var LIB = [
+/* ===== للأسرة ===== */
+{ cat: 'family', title: 'قصة من خيالي لطفلي', use: 'قصة قصيرة بطلها طفلك باسم مستعار، بما يحبه، مع صور مقترحة وأسئلة ونشاط في البيت.', p: {
+  role: 'أنت كاتب قصص أطفال يكتب بلغة عربية بسيطة ودافئة.',
+  task: '1. اكتب قصة من 8 صفحات قصيرة، في كل صفحة جملتان أو ثلاث.\n2. البطل طفل باسم مستعار: [اسم مستعار، مثل: بطلي الصغير]، ويحب: [ما يحبه طفلك، مثل: الديناصورات والألوان].\n3. قصة إيجابية فيها مشكلة صغيرة وحل، دون تخويف، تعلّم الفكرة المطلوبة.\n4. لكل صفحة وصف صورة جميلة أستطيع رسمها أو توليدها، دون نص داخل الصورة.\n5. في النهاية: 3 أسئلة أسألها لطفلي، ونشاط بسيط نعمله معًا في البيت.',
+  context: 'قصة أقرؤها مع طفلي في البيت. الفكرة التي أريد أن يتعلمها: [الفكرة أو الموقف، مثل: مشاركة الألعاب مع أخته].',
+  aud: 'طفلي، وعمره [عمر الطفل، مثل: 7 سنوات]. أنا ولي أمر ولست متخصصًا.',
+  goal: 'أن يفهم طفلي الفكرة ويجيب عن سؤالين من الأسئلة الثلاثة على الأقل، ويستمتع بالقراءة معي.',
+  limits: ['استخدم الاسم المستعار فقط، ولا تطلب اسم الطفل الحقيقي أو صورته.', 'الكلمات الصعبة مشكولة، والجمل قصيرة، والقصة مناسبة لعمر الطفل.'],
+  style: FAMILY_STYLE,
+  output: 'العنوان، ثم الصفحات مرقّمة (النص | وصف الصورة)، ثم الأسئلة والنشاط المنزلي. وإن استطعت فاجعلها صفحة HTML واحدة أقلّب صفحاتها على الجوال.',
+  check: ['القصة إيجابية وخالية من التخويف، ومناسبة لعمر الطفل.'], rev: FAM } },
+{ cat: 'family', title: 'نشاط تفاعلي من عندي', use: 'لعبة صغيرة على الجوال: يختار طفلك الصورة أو الكلمة، بتشجيع ونجوم.', p: {
+  role: 'أنت مصمم ألعاب تعليمية للأطفال ومطوّر واجهات ويب.',
+  task: '1. اصنع لعبة من 8 أسئلة: تظهر كلمة أو سؤال، ويختار الطفل من 3 صور (رسوم SVG بسيطة ملونة).\n2. عند الصواب: نجمة وعبارة تشجيع. عند الخطأ: «حاول مرة ثانية» بلطف، دون صوت مزعج.\n3. في النهاية: «أحسنت!» وعدد النجوم وزر «العب مرة ثانية».',
+  context: 'لعبة أفتحها لطفلي على الجوال في البيت. الموضوع: [الموضوع، مثل: الحيوانات أو الألوان أو الحروف]. طفلي يحب: [ما يحبه طفلك].',
+  aud: 'طفلي، وعمره [عمر الطفل]. أنا ولي أمر ولست متخصصًا.',
+  goal: 'أن يختار طفلي الإجابة الصحيحة في 6 من 8 أسئلة على الأقل ويستمتع باللعب.',
+  limits: HOME_WEB,
+  style: FAMILY_STYLE,
+  output: 'اللعبة كاملة في كتلة كود واحدة دون اختصار، ثم سطران يشرحان لي كيف أفتحها: اطلب «اعرض اللعبة»، أو احفظ الكود في ملف باسم game.html وافتحه في المتصفح.',
+  check: ['كل صورة تطابق كلمتها، وكل زر يعمل، و«العب مرة ثانية» يبدأ من الصفر.'], rev: FAM } },
+{ cat: 'family', title: 'وسيلة تعليمية أصنعها في البيت', use: 'أفكار وسائل من أدوات البيت، بخطوات صنعها وطريقة اللعب بها، دون شاشة.', p: {
+  role: 'أنت معلم مبدع في صنع الوسائل التعليمية من خامات البيت.',
+  task: '1. أعطني 3 أفكار، ولكل فكرة: الاسم، والأدوات (من البيت، رخيصة وآمنة)، وخطوات الصنع (5 بحد أقصى)، وطريقة اللعب بها مع طفلي في 10 دقائق، وماذا يتعلم منها وكيف أعرف أنه فهم، وتنبيه سلامة إن وُجد.\n2. ثم اصنع بطاقة واحدة جاهزة للطباعة للفكرة الأسهل.',
+  context: 'وسيلة أصنعها مع طفلي في البيت. المادة: [المادة]. الموضوع: [الموضوع، مثل: الجمع حتى 10].',
+  aud: 'طفلي، وعمره [عمر الطفل]. أنا ولي أمر ولست متخصصًا.',
+  goal: 'أن يتدرّب طفلي على الموضوع بلعب ممتع، وأعرف بنهاية اللعب هل فهمه.',
+  limits: ['أدوات آمنة فقط: لا قطع صغيرة يمكن بلعها للأطفال الصغار، ولا أدوات حادة أو مواد كيميائية.'],
+  style: FAMILY_STYLE,
+  output: 'الأفكار الثلاث بعناوين واضحة، ثم البطاقة الجاهزة للطباعة.',
+  check: ['الأدوات متوفرة في أي بيت وآمنة للعمر المذكور.'], rev: FAM } },
+{ cat: 'family', title: 'أسئلة في أي مادة لأي مرحلة', use: 'أسئلة متدرجة مع الإجابات والشرح، لتراجع مع طفلك.', p: {
+  role: 'أنت معلم خبير في بناء أسئلة المراجعة.',
+  task: '1. اكتب [10] أسئلة متنوعة: اختيار من متعدد، وصح وخطأ، وأكمل، وسؤال واحد يجيب عنه بكلماته.\n2. رتّبها من السهل إلى الأصعب.\n3. بعد الأسئلة: الإجابات الصحيحة مع شرح قصير بلغة بسيطة يفهمها ولي الأمر.\n4. نصيحة واحدة: كيف أساعده إن أخطأ دون أن يتضايق.',
+  context: 'أذاكر مع طفلي في البيت. المادة: [المادة]. الصف: [الصف]. الدرس: [عنوان الدرس].',
+  aud: 'طفلي في [الصف]. أنا ولي أمر ولست متخصصًا.',
+  goal: 'أن يجيب طفلي إجابة صحيحة عن 8 من 10 أسئلة على الأقل بعد المذاكرة.',
+  limits: ['المحتوى صحيح ومطابق لمنهج الصف، ولكل سؤال إجابة صحيحة واحدة واضحة.'],
+  style: FAMILY_STYLE,
+  output: 'الأسئلة مرقّمة، ثم مفتاح الإجابات مع الشرح، ثم النصيحة. وفي سطر أخير اعرض عليّ تحويلها إلى اختبار تفاعلي على الجوال.',
+  check: ['كل إجابة مطابقة للمنهج، والشرح بلغة بسيطة.'], rev: FAM } },
+
+/* ===== التربية الخاصة ===== */
+{ cat: 'special', title: 'رحلة تدريب صوت في البيت (8 محطات)', use: 'منصة منزلية لصوت واحد على طريقة «رحلة صوت الكاف»: من تهيئة الصوت حتى المحادثة، مع إرشادات للأسرة ولوحة للأخصائي.', p: {
+  role: 'أنت أخصائي علاج اضطرابات النطق واللغة ومطوّر ويب تعليمي.',
+  task: '1. شاشة بداية: اسم رمزي للطالب ورمز من 4 أرقام (قفل تجريبي للواجهة فقط)، مع تنبيه «لا تكتبوا أسماء حقيقية أو بيانات حساسة».\n2. ثماني محطات متدرجة، في كل محطة 4 إلى 8 أنشطة قصيرة:\n   1) تهيئة الصوت (فهم وتمييز)\n   2) المقاطع الصوتية (الحركات القصيرة والطويلة والسكون)\n   3) الصوت أول الكلمة\n   4) الصوت وسط الكلمة\n   5) الصوت آخر الكلمة\n   6) العبارات والجمل\n   7) القصة وإعادة السرد\n   8) المحادثة والتعميم\n3. في كل نشاط: بطاقة مصورة (رسم SVG بسيط بلا وجوه بشرية)، والكلمة مشكولة، وزر «استمع» بصوت آلي توضيحي مكتوب عليه أنه يُستبدل بتسجيل حقيقي، وزر تسجيل اختياري يُحفظ على الجهاز فقط.\n4. شريط تقدم يحسب المهام المكتملة، مع جملة: «إكمال المحطات لا يعني إتقان النطق في المحادثة».\n5. صفحة «إرشادات الأسرة»: جلسة من 5 إلى 10 دقائق، وكيف نشجّع دون تصحيح قاسٍ.\n6. «لوحة الأخصائي»: ملخص المحاولات ونوع المساعدة، يمكن تصديره ملفًا ترسله الأسرة للأخصائي.\n7. تنبيه ثابت: «نموذج تعليمي تجريبي — تقييم النطق النهائي من اختصاص الأخصائي».',
+  context: 'منصة تدريب منزلي على صوت واحد تستخدمها الأسرة بين الجلسات بإشراف الأخصائي. الصوت المستهدف: [الصوت، مثل: الكاف /ك/].',
+  aud: '[الفئة دون أسماء، مثل: طلاب الصف الثاني الابتدائي ممن يحتاجون تدريبًا على الصوت]، وأسرهم في البيت. مستوى الدعم مستقل عن العمر والصف.',
+  goal: 'أن ينتقل الطالب من محطة إلى التالية بعد أداء صحيح في 4 من 5 محاولات على الأقل بتقدير الأخصائي أو الأسرة، حتى يستخدم الصوت في المحادثة.',
+  limits: ['ملف HTML واحد يضم CSS وJavaScript، دون مكتبات أو روابط خارجية، يعمل على الجوال، بواجهة عربية من اليمين إلى اليسار وخط كبير.', 'الكلمات شائعة ومناسبة للعمر ومشكولة، والصوت المستهدف في الموضع المطلوب للمحطة فعلًا (أول/وسط/آخر).', 'لا تقيّم النطق آليًا ولا تدّعِ التشخيص؛ تقدير الأداء من الأخصائي أو الأسرة.', 'تُحفظ النتائج والتسجيلات على الجهاز فقط دون أي إرسال.'],
+  output: 'المنصة كاملة في كتلة كود واحدة دون اختصار، ثم جدول الكلمات المستخدمة في كل محطة لأراجعه، ثم طريقة التشغيل في سطرين.',
+  check: ['كل كلمة تحتوي الصوت المستهدف في الموضع المطلوب للمحطة.', 'المحطات الثماني بالترتيب، وإرشادات الأسرة ولوحة الأخصائي تعملان.'], rev: SPEC } },
+{ cat: 'special', title: 'قصة اجتماعية مصوّرة بصفحات تفاعلية', use: 'قصة قصيرة بصيغة المتكلم لموقف تواصلي، تتحوّل إلى صفحات تُقلَّب على الشاشة.', p: {
+  role: 'أنت أخصائي تربية خاصة يكتب قصصًا اجتماعية قصيرة بصياغة إيجابية.',
+  task: '1. اكتب قصة اجتماعية من 6 إلى 8 صفحات، في كل صفحة جملة أو جملتان قصيرتان بصيغة المتكلم.\n2. صِف الموقف كما هو، وما يشعر به الآخرون، وما أستطيع فعله، بلغة إيجابية دون تخويف.\n3. لكل صفحة وصف رسم بسيط واضح دون تفاصيل مشتتة.\n4. في النهاية: سؤالان للفهم وجملة تشجيع.\n5. ثم حوّلها إلى صفحة HTML واحدة: صفحة في كل شاشة، وزرّا «التالي» و«السابق»، ورسم SVG بسيط لكل صفحة، وزر قراءة الجملة بصوت آلي توضيحي.',
+  context: 'الموقف: [مثل: طلب المساعدة من المعلمة، أو الانتظار في الدور]. المكان: [الفصل / المقصف / الحافلة / البيت].',
+  aud: '[الفئة دون أسماء، مثل: طلاب من ذوي اضطراب طيف التوحد في الصف الثالث]. مستوى الدعم مستقل عن العمر والصف.',
+  goal: '[مثال: أن يستخدم الطالب عبارة مناسبة في الموقف في مرتين من ثلاث أثناء تمثيل الأدوار].',
+  limits: ['صياغة إيجابية دون لوم أو مقارنة، والكلمات مشكولة ومناسبة للعمر.', SSL].concat(HOME_WEB),
+  output: 'القصة بجمل مرقّمة مع وصف الرسم، ثم سؤالا الفهم، ثم الصفحة كاملة في كتلة كود واحدة دون اختصار.',
+  check: ['الجمل التوجيهية قليلة وإيجابية، وكل زر في الصفحة يعمل.'], rev: SPEC } },
+{ cat: 'special', title: 'نسخة بصرية أولًا لأي نشاط (صفحة جاهزة)', use: 'يحوّل نشاطك إلى صفحة تعتمد على الصورة والكتابة، مع مكان لمقطع لغة الإشارة.', p: {
+  role: 'أنت أخصائي في تعليم الصم وضعاف السمع وإتاحة المحتوى بصريًا.',
+  task: '1. كل تعليمة مكتوبة بجملة قصيرة ومعها رمز أو صورة.\n2. مثال محلول قبل كل تمرين.\n3. لا شيء يعتمد على الصوت وحده؛ أي صوت يرافقه نص.\n4. ألوان ثابتة المعنى (مثل: البنفسجي للتعليمات، والأخضر للصواب) مع علامة نصية لا باللون وحده.\n5. مكان واضح لمقطع لغة إشارة يضيفه مختص لاحقًا.\n6. ابنِ الصفحة كاملة وفق القيود.',
+  context: 'المادة: [المادة]. المرحلة: [المرحلة]. الموضوع: [الموضوع].\nالنشاط الأصلي (إن وُجد):\n"""\n[الصق النشاط أو صِفه]\n"""',
+  aud: 'متعلمون صم وضعاف سمع بوسائل تواصل مختلفة (لغة إشارة، قراءة شفاه، كتابة، نطق)، دون أسماء. مستوى الدعم مستقل عن العمر والصف.',
+  goal: 'أن يصل النشاط كاملًا دون الاعتماد على الصوت، مع بقاء هدفه الأصلي: [الهدف].',
+  limits: [SSL].concat(HOME_WEB),
+  output: 'الصفحة كاملة في كتلة كود واحدة دون اختصار، ثم 3 ملاحظات أراجعها مع مختص.',
+  check: ['لا توجد تعليمة أو معلومة تصل بالصوت فقط.'], rev: SPEC } },
+{ cat: 'special', title: 'تكييف نشاط لثلاثة مستويات مع زر اختيار المستوى', use: 'النشاط نفسه بثلاث نسخ (دعم كامل، دعم جزئي، استقلال) في صفحة واحدة، مع طريقة تسجيل الأداء.', p: {
+  role: 'أنت أخصائي تربية خاصة ومطوّر واجهات ويب.',
+  task: '1. اكتب النشاط نفسه بثلاث نسخ:\n- المستوى 1 (دعم كامل): اختياران فقط، وصورة لكل اختيار، ونموذج قبل المحاولة.\n- المستوى 2 (دعم جزئي): ثلاثة اختيارات، وتلميح عند الحاجة.\n- المستوى 3 (استقلال): سؤال مفتوح قصير أو تطبيق في موقف.\n2. لكل مستوى: الهدف، والتعليمات بجمل قصيرة، وطريقة تقديم المساعدة، وكيف أسجّل الأداء (دون مساعدة / تلميح / نموذج).\n3. ثم اجعلها صفحة HTML واحدة فيها زر لاختيار المستوى.',
+  context: 'المادة: [المادة]. المرحلة: [المرحلة]. الموضوع: [الموضوع].\nالنشاط (إن وُجد):\n"""\n[الصق النشاط أو صِفه]\n"""',
+  aud: '[صف التفاوت باختصار دون أسماء، مثل: بعضهم يقرأ جملًا قصيرة، وبعضهم يحتاج صورًا ودعمًا مباشرًا]. مستوى الدعم مستقل عن العمر والصف.',
+  goal: '[الهدف الحالي للنشاط]، ويبقى واحدًا في المستويات الثلاثة.',
+  limits: ['لا تخفض الهدف نفسه؛ غيّر الدعم وطريقة العرض والإجابة فقط.'].concat(HOME_WEB),
+  output: 'جدول مقارنة المستويات الثلاثة، ثم الصفحة كاملة في كتلة كود واحدة دون اختصار.',
+  check: ['الهدف واحد في المستويات الثلاثة، والفرق بينها واضح.'], rev: SPEC } },
+
+/* ===== عروض وكتب ومنصات للدرس ===== */
+{ cat: 'lesson', title: 'عرض باوربوينت لدرسي', use: 'خطة شرائح كاملة بالنص والصور المقترحة وملاحظات الإلقاء، ثم ملف PowerPoint إن كانت الأداة تصنع ملفات.', p: {
+  role: 'أنت معلم خبير ومصمم عروض تقديمية تعليمية.',
+  task: '1. أعدّ عرضًا من [10] شرائح.\n2. لكل شريحة: عنوان قصير، والنص على الشريحة (3 نقاط بحد أقصى بجمل قصيرة)، ووصف صورة أو رسم مقترح، وملاحظات المعلم (ما أقوله في دقيقة).\n3. الترتيب: افتتاحية بسؤال يشد الطلاب، ثم الأهداف، ثم الشرح على مراحل، ثم نشاط تفاعلي قصير في المنتصف، ثم تقويم ختامي بثلاثة أسئلة، ثم واجب بسيط.',
+  context: 'المادة: [المادة]. المرحلة: [المرحلة]. موضوع الدرس: [الموضوع]. مدة الحصة: [45 دقيقة].',
+  goal: '[مثال: أن يجيب الطلاب عن سؤالين من أسئلة التقويم الثلاثة على الأقل].',
+  limits: ['الصور المقترحة رسوم أو صور مرخّصة أو مولّدة، دون نص داخلها، ودون صور أشخاص حقيقيين.'],
+  output: 'إن كنت تستطيع إنشاء ملفات فاصنع ملف PowerPoint (pptx) من اليمين إلى اليسار بخط كبير وألوان متناسقة؛ وإلا فاكتب الخطة في جدول: الشريحة | العنوان | النص | الصورة المقترحة | ملاحظات الإلقاء.',
+  check: ['لا تزيد أي شريحة على 3 نقاط، والمحتوى صحيح ومناسب للمرحلة.'] } },
+{ cat: 'lesson', title: 'كتاب أو صفحة ثلاثية الأبعاد', use: 'كتاب تفاعلي تتقلب صفحاته بحركة ثلاثية الأبعاد، ومجسم يدور بالإصبع.', p: {
+  role: 'أنت مطوّر ويب متخصص في التجارب التعليمية ثلاثية الأبعاد.',
+  task: '1. «كتاب يتقلب»: كتاب من 6 صفحات تتقلب بحركة ثلاثية الأبعاد واقعية (CSS 3D transforms) بالنقر أو السحب أو الأسهم. في كل صفحة عنوان وفقرة قصيرة ورسم SVG بسيط يشرح فكرة من الدرس، والصفحة الأخيرة سؤالان للمراجعة.\n2. «مجسم يدور»: مجسم ثلاثي الأبعاد بسيط يمثل الموضوع باستخدام three.js، يدور بالإصبع أو الفأرة، وعليه 3 نقاط تُظهر معلومة عند النقر.\n3. زر لإيقاف الحركة لمن يحتاج.',
+  context: 'المادة: [المادة]. المرحلة: [المرحلة]. الموضوع: [الموضوع].',
+  goal: '[مثال: أن يجيب المتعلم عن سؤالي المراجعة إجابة صحيحة بعد تصفّح الكتاب].',
+  limits: ['ملف HTML واحد؛ المكتبة الخارجية الوحيدة المسموحة three.js من cdnjs، ولا روابط أخرى.', 'واجهة عربية من اليمين إلى اليسار بخط كبير، تعمل على الجوال واللوحي دون تمرير أفقي، وحركة هادئة تحترم prefers-reduced-motion.'],
+  output: 'الملف كاملًا في كتلة كود واحدة دون اختصار، ثم طريقة التشغيل في سطرين. إن ظهر خطأ فسأكتب لك: «لا يعمل التقليب، أصلحه دون تغيير التصميم».',
+  check: ['التقليب يعمل بالنقر والأسهم، والمجسم يدور، والمعلومات صحيحة علميًا.'] } },
+{ cat: 'lesson', title: 'منصة تعليمية صغيرة (تعلّم، تدرّب، اختبر، تقريري)', use: 'منصة من أربعة أقسام في ملف واحد يعمل دون إنترنت.', p: {
+  role: 'أنت مطوّر تطبيقات تعليمية ومصمم تعليمي.',
+  task: 'ابنِ منصة بقائمة تنقل واضحة من أربعة أقسام:\n1. «تعلّم»: شرح مبسط في 4 بطاقات قصيرة، في كل بطاقة رسم SVG بسيط ومثال من الحياة.\n2. «تدرّب»: 6 تمارين متنوعة (اختيار، وصح وخطأ، وترتيب بالنقر) مع تغذية راجعة فورية.\n3. «اختبر نفسك»: 5 أسئلة، ونتيجة في النهاية.\n4. «تقريري»: ملخص ما أنجزه المتعلم، مع زر «ابدأ من جديد».',
+  context: 'المادة: [المادة]. المرحلة: [المرحلة]. الوحدة أو الموضوع: [الموضوع].',
+  goal: '[مثال: أن يجيب المتعلم عن 4 من 5 أسئلة في «اختبر نفسك»].',
+  limits: ['ملف HTML واحد يضم CSS وJavaScript، دون مكتبات أو روابط خارجية، ويعمل على الجوال دون تمرير أفقي.', 'يُحفظ التقدم في المتصفح فقط (localStorage) دون إرسال أو تسجيل دخول، ولا يطلب أي بيانات شخصية.', 'واجهة عربية من اليمين إلى اليسار، بخط كبير وأزرار كبيرة وألوان هادئة.'],
+  output: 'المنصة كاملة في كتلة كود واحدة دون اختصار، ثم طريقة التشغيل في سطرين، ثم 3 إضافات مقترحة أختار منها.',
+  check: ['الأقسام الأربعة تعمل، والنتيجة تُحسب صحيحًا، و«ابدأ من جديد» يصفّر التقدم.'] } },
+
+
+/* ===== نشاط ويب تفاعلي ===== */
+{ cat: 'web', title: 'صفحة نشاط تفاعلي كاملة (اختيار من متعدد)', use: 'النموذج الأساسي: ملف HTML واحد جاهز للفتح والتجربة فورًا.', p: {
+  role: WEB_ROLE,
+  task: '1. صمّم [5] أسئلة اختيار من متعدد مرتبطة مباشرة بالهدف، لكل سؤال 3 خيارات واضحة وخيار صحيح واحد.\n2. اكتب لكل خيار خاطئ تغذية راجعة قصيرة تشرح سبب الخطأ وتلمّح إلى الصواب دون كشفه في المحاولة الأولى.\n3. اسمح بمحاولة ثانية بعد الخطأ، ثم اعرض الإجابة الصحيحة مع شرح من سطر واحد.\n4. ابنِ الصفحة كاملة وفق القيود.',
+  context: 'نشاط قصير يُستخدم في الصف لمدة [10] دقائق على [جهاز لوحي / حاسوب / جوال]. الموضوع: [الموضوع].',
+  goal: '[مثال: أن تختار المتعلمة الإجابة الصحيحة في 4 من 5 مواقف على الأقل].',
+  limits: WEB_BASE.concat(WEB_PLAY), output: WEB_OUT, check: WEB_CHECK } },
+{ cat: 'web', title: 'نشاط مطابقة بالنقر (دون سحب وإفلات)', use: 'لربط مفهوم بتعريفه أو كلمة برمزها، ويعمل باللمس ولوحة المفاتيح.', p: {
+  role: WEB_ROLE,
+  task: '1. صمّم نشاط مطابقة من [6] أزواج (مثل: مفهوم ↔ تعريفه، أو كلمة مشكولة ↔ رمز تعبيري يمثلها).\n2. آلية التفاعل: تنقر المتعلمة عنصرًا من العمود الأول ثم ما يطابقه من العمود الثاني؛ يظهر التحديد بإطار وعلامة نصية، لا باللون وحده.\n3. عند التطابق الصحيح يُقفل الزوجان وتظهر علامة ✓، وعند الخطأ تظهر رسالة توضح السبب ويُلغى التحديد.\n4. رتّب عناصر العمود الثاني عشوائيًا في كل بداية، واعرض العمودين فوق بعضهما على الجوال.',
+  context: 'الموضوع: [الموضوع]. يُستخدم النشاط في الصف أو للمراجعة الذاتية.',
+  goal: '[مثال: أن تطابق المتعلمة 5 من 6 أزواج صحيحًا].',
+  limits: ['لا تستخدم السحب والإفلات إطلاقًا؛ كل تفاعل بالنقر أو بلوحة المفاتيح.'].concat(WEB_BASE, WEB_PLAY), output: WEB_OUT, check: WEB_CHECK } },
+{ cat: 'web', title: 'نشاط ترتيب أو تصنيف بلا سحب', use: 'لتسلسل خطوات عملية أو تصنيف عناصر إلى مجموعات باستخدام أزرار فقط.', p: {
+  role: WEB_ROLE,
+  task: 'نفّذ النمط المطلوب [ترتيب / تصنيف]:\n- الترتيب: اعرض [5] خطوات من [العملية، مثل: دورة حياة الفراشة] بترتيب عشوائي، ولكل بطاقة زرّا «أعلى» و«أسفل»، ثم زر «تحقّق» يبيّن كل بطاقة في موضعها الصحيح أو الخاطئ بعلامة نصية (✓ / ✗).\n- التصنيف: اعرض [8] عناصر واحدًا تلو الآخر، وتحت كل عنصر أزرار المجموعات [المجموعة أ] و[المجموعة ب] (حتى 3 مجموعات)، مع تغذية راجعة فورية بعد كل اختيار، ثم ملخص بما صُنّف صحيحًا وما يحتاج مراجعة.\nبعد الخطأ اسمح بإعادة المحاولة مع تلميح قصير.',
+  context: 'الموضوع: [الموضوع]. يُستخدم النشاط في الصف أو للمراجعة الذاتية.',
+  goal: '[مثال: أن ترتّب المتعلمة المراحل الأربع صحيحًا في محاولتين على الأكثر].',
+  limits: ['لا تستخدم السحب والإفلات؛ استخدم الأزرار فقط.'].concat(WEB_BASE, WEB_PLAY), output: WEB_OUT, check: WEB_CHECK } },
+{ cat: 'web', title: 'بطاقات تعليمية قلّابة مع مراجعة ذاتية', use: 'لمفردات أو مفاهيم يراجعها المتعلم ويعيد ما لم يتقنه.', p: {
+  role: WEB_ROLE,
+  task: '1. أنشئ [10] بطاقات: الوجه الأمامي كلمة مشكولة مع رمز تعبيري أو رسم SVG بسيط، والوجه الخلفي تعريف من جملة قصيرة ومثال.\n2. الأزرار: «اقلب البطاقة»، «السابقة»، «التالية»، «أعرفها»، «أحتاج مراجعة».\n3. في النهاية اعرض عدد البطاقات المعروفة، وأتِح «راجع ما أحتاجه» لعرض بطاقات «أحتاج مراجعة» فقط.\n4. اجعل القلب بحركة بسيطة تُلغى عند تفعيل prefers-reduced-motion.',
+  context: 'الموضوع أو قائمة المفردات: [الموضوع أو المفردات].',
+  goal: '[مثال: أن تتعرّف المتعلمة 8 من 10 مفردات].',
+  limits: WEB_BASE.concat(WEB_PLAY), output: WEB_OUT, check: WEB_CHECK } },
+
+/* ===== تطبيق مصغّر لأدوات بناء التطبيقات ===== */
+{ cat: 'app', title: 'مواصفة تطبيق تعليمي مصغّر كامل', use: 'للصقها في أداة لبناء التطبيقات لتبني تطبيقًا من أربع صفحات بمعايير قبول واضحة.', p: {
+  role: 'أنت مهندس منتجات تعليمية تبني تطبيقًا مصغّرًا مباشرة من مواصفة واضحة.',
+  task: 'ابنِ التطبيق بهذه الصفحات:\n1. الرئيسية: عنوان النشاط، والهدف بلغة بسيطة، وزر «ابدأ».\n2. النشاط: [5–8] مهام من نوع [اختيار / مطابقة بالنقر / ترتيب]، مع تغذية راجعة فورية ومؤشر تقدم وإعادة المحاولة.\n3. النتيجة: عدد الإجابات الصحيحة، والمهام التي تحتاج مراجعة، وزرّا «أعد النشاط» و«الرئيسية».\n4. دليل المعلم/المعلمة: الهدف، وطريقة الاستخدام، ومفتاح الإجابات.\nالمكوّنات: بطاقة مهمة، وزر إجابة، وشريط تقدم، ورسالة تغذية راجعة داخل aria-live، وشارة «بيانات تجريبية».\nضع المحتوى في ملف بيانات واحد منفصل (مثل content.ts أو content.json) يسهل تعديله.',
+  context: 'تطبيق مصغّر يدرّب على [المهارة] في [الموضوع]، ويُستخدم في الصف على [جهاز لوحي / حاسوب / جوال] لمدة [10] دقائق.',
+  limits: APP_LIMITS,
+  output: 'نفّذ التطبيق، ثم اكتب في نهاية ردّك قائمة الملفات التي أنشأتها، ثم معايير القبول التالية مع حالة كل منها (تحقق / لم يتحقق):\n- تعمل كل الأزرار والانتقالات بين الصفحات الأربع.\n- تظهر تغذية راجعة مكتوبة بعد كل إجابة فورًا.\n- تُحسب النتيجة صحيحًا، و«أعد النشاط» يصفّر التقدم.\n- لا تمرير أفقي على عرض 360px، والتنقل ممكن بلوحة المفاتيح.\n- لا بيانات شخصية ولا طلبات شبكة لخدمات خارجية.',
+  check: ['جرّبت رحلة المتعلم كاملة: البدء ← إجابة صحيحة ← إجابة خاطئة ← إعادة المحاولة ← النتيجة ← إعادة النشاط.'] } },
+{ cat: 'app', title: 'إضافة ميزة واحدة دون كسر ما يعمل', use: 'عندما يعمل التطبيق وتريد تحسينًا محددًا دون إعادة بنائه.', p: {
+  role: 'أنت مطوّر حذر يعدّل تطبيقًا تعليميًا قائمًا بأقل تغيير ممكن.',
+  task: '1. اقرأ الكود الحالي وحدّد الملفات التي يلزم تعديلها فقط.\n2. اشرح خطتك في 3 أسطر قبل التنفيذ.\n3. نفّذ الميزة بأقل تعديل ممكن، وأعد استخدام المكوّنات الموجودة.\n4. تأكد أن السلوك السابق لم يتغير.',
+  context: 'التطبيق الحالي يعمل ويضم: [صف الصفحات الحالية باختصار].\nالميزة المطلوبة (واحدة فقط): [مثل: مستوى صعوبة ثانٍ، أو تلميح يظهر بعد الخطأ الثاني، أو صفحة مراجعة الأخطاء].',
+  goal: 'إضافة الميزة المطلوبة مع بقاء كل ما يعمل حاليًا كما هو.',
+  limits: ['لا تعِد تصميم الواجهة ولا تغيّر الألوان أو أسماء الصفحات أو المحتوى القائم.', 'لا تحذف ملفات ولا تضف مكتبات جديدة إلا للضرورة مع ذكر السبب.'].concat(APP_LIMITS),
+  output: 'الخطة المختصرة، ثم التعديل، ثم جدول: الملف | ما تغيّر | السبب، ثم خطوات يختبر بها المعلم/المعلمة الميزة الجديدة والسلوك القديم.',
+  check: ['الميزة تعمل كما وُصفت، وكل ما كان يعمل سابقًا ما زال يعمل.'] } },
+{ cat: 'app', title: 'اختبار قبول وإصلاح أعطال التطبيق', use: 'بعد التجربة: صف ما حدث، واطلب إصلاحًا محددًا مع إثبات.', p: {
+  role: 'أنت مختبِر جودة ومطوّر يصلح الأعطال دون إعادة تصميم.',
+  task: '1. أعد إنتاج كل مشكلة واشرح سببها في سطر.\n2. أصلحها بأقل تعديل ممكن دون إعادة تصميم.\n3. افحص بعدها رحلة المتعلم كاملة: البدء ← الإجابة الصحيحة ← الإجابة الخاطئة ← إعادة المحاولة ← النتيجة ← إعادة النشاط.\n4. افحص العرض على عرض 360px و768px و1280px.',
+  context: 'تطبيق تعليمي مصغّر بنيته بأداة لبناء التطبيقات. المشكلات التي لاحظتها:\n[لكل مشكلة: ماذا ضغطت، وماذا توقعت، وماذا ظهر فعلًا، وعلى أي جهاز].',
+  goal: 'أن تعمل رحلة المتعلم كاملة دون أعطال على الجوال والحاسوب.',
+  limits: ['لا تغيّر التصميم أو المحتوى إلا بقدر ما يتطلبه الإصلاح.'].concat(APP_LIMITS),
+  output: 'جدول: المشكلة | السبب | الإصلاح | كيف تحققت، ثم قائمة بأي مشكلة لم تستطع إصلاحها وسبب ذلك.',
+  check: ['لكل إصلاح دليل تحقق واضح، ولم يظهر عطل جديد في الرحلة الكاملة.'] } },
+
+/* ===== قصة تعليمية ===== */
+{ cat: 'story', title: 'قصة تعليمية مصوّرة بمشاهد وأسئلة فهم', use: 'قصة كاملة مع مفردات، وبرومبت رسم لكل مشهد، ونسخة دعم بصري.', p: {
+  role: 'أنت كاتب قصص تعليمية للأطفال واليافعين ومصمم تعليمي.',
+  task: '1. اكتب قصة من [6] مشاهد، كل مشهد من 2–4 جمل قصيرة، بشخصيات وهمية وأحداث من البيئة المدرسية أو الأسرية السعودية.\n2. حدّد [6] مفردات مستهدفة مشكولة، مع معنى بسيط ومثال لكل منها.\n3. اكتب سؤال فهم بعد كل مشهد (اختيار من 3)، و3 أسئلة ختامية: حرفي، واستنتاجي، ورأي.\n4. اكتب لكل مشهد برومبت توليد صورة يحدد: الشخصيات بمظهر ثابت عبر المشاهد ولباس محتشم، والمكان، والفعل، وتعبير الوجه، والأسلوب «رسم مسطّح بألوان هادئة وخلفية بسيطة»، دون أي نص داخل الصورة.\n5. أعدّ نسخة دعم بصري للصم وضعاف السمع: جملة واحدة قصيرة لكل مشهد، ورمز بجانب كل مفردة، وتسلسل أحداث يُفهم من الصور دون صوت، مع علامة [مكان مقطع لغة الإشارة] حيث يفيد.',
+  context: 'موضوع القصة: [الموضوع أو المفهوم أو القيمة]، وتُستخدم في [درس / نشاط قراءة / تهيئة].',
+  goal: '[مثال: أن تجيب المتعلمة عن 4 من 5 أسئلة فهم، وتستخدم 3 مفردات جديدة في جمل].',
+  limits: [SSL, 'الشخصيات والأحداث وهمية بالكامل، ولا تشبه أشخاصًا حقيقيين.'],
+  output: 'عنوان القصة، ثم جدول المفردات، ثم المشاهد مرقّمة (النص | سؤال الفهم | برومبت الرسم)، ثم الأسئلة الختامية مع مفتاح الإجابة، ثم نسخة الدعم البصري.',
+  check: ['كل مفردة مستهدفة وردت في القصة مرة واحدة على الأقل.', 'وصف الشخصيات ثابت في كل برومبتات الرسم.', 'لكل سؤال إجابة صحيحة واحدة واضحة ومرتبطة بالهدف.'] } },
+{ cat: 'story', title: 'تحويل قصة موجودة إلى نسخة بصرية أولًا', use: 'الصق قصة تستخدمها، واحصل على نسخة مبسطة مدعومة بالصور للصم وضعاف السمع.', p: {
+  role: 'أنت مختص في تبسيط النصوص وتصميم الدعم البصري للمتعلمين الصم وضعاف السمع.',
+  task: '1. أعد صياغة كل مشهد في جملة أو جملتين قصيرتين بترتيب واضح، دون تغيير الأحداث أو المعنى.\n2. اقترح لكل مشهد صورة واحدة واضحة، ورمزًا للمفردة الأساسية.\n3. حوّل كل حوار إلى فقاعات كلام مكتوبة قصيرة، واذكر تعابير الوجه بوضوح.\n4. أضف أسئلة فهم تُجاب بالإشارة إلى صورة أو باختيار من 3 صور، دون اشتراط النطق.\n5. ضع علامة [مكان مقطع لغة الإشارة] حيث يفيد.',
+  context: 'نص قصة أستخدمها، ومصدرها: [اسم الكتاب أو المصدر]:\n"""\n[الصق نص القصة هنا]\n"""',
+  goal: 'أن تفهم المتعلمة أحداث القصة وتجيب عن أسئلتها دون الاعتماد على الصوت.',
+  limits: [SSL, 'حافظ على أحداث القصة الأصلية واذكر مصدرها في النهاية.'],
+  output: 'جدول: رقم المشهد | النص المبسّط | الصورة المقترحة | المفردة ورمزها | مكان مقطع الإشارة (إن وُجد)، ثم أسئلة الفهم مع الإجابات.',
+  check: ['لم تتغير أحداث القصة أو معناها.', 'كل جملة لا تزيد على 10 كلمات تقريبًا.'] } },
+{ cat: 'story', title: 'قصة اجتماعية لموقف تواصلي', use: 'لتهيئة المتعلم لموقف مثل الاستئذان أو طلب المساعدة أو الانتظار.', p: {
+  role: 'أنت أخصائي تواصل يكتب قصصًا اجتماعية قصيرة بصياغة إيجابية.',
+  task: '1. اكتب القصة بضمير المتكلم في [6–8] جمل قصيرة: جمل وصفية (ماذا يحدث)، وجمل منظور (بماذا يشعر الآخرون)، وجملة أو جملتان توجيهيتان إيجابيتان (ماذا يمكنني أن أفعل).\n2. اقترح صورة لكل جملة.\n3. اكتب 3 عبارات بديلة مناسبة يستطيع المتعلم استخدامها كتابةً أو نطقًا أو بالإشارة.\n4. اقترح نشاط تمثيل أدوار قصيرًا لتطبيق المهارة.',
+  context: 'المهارة التواصلية: [مثل: طلب المساعدة من المعلمة، أو الاستئذان، أو الانتظار في الدور].\nالمكان: [الفصل / المقصف / الحافلة / الساحة].',
+  goal: '[مثال: أن تستخدم المتعلمة عبارة استئذان مناسبة في موقفين من ثلاثة أثناء تمثيل الأدوار].',
+  limits: ['صياغة إيجابية دون تخويف أو لوم أو مقارنة.', SSL],
+  output: 'القصة بجمل مرقّمة مع اقتراح الصورة لكل جملة، ثم العبارات البديلة، ثم نشاط تمثيل الأدوار.',
+  check: ['الجمل التوجيهية قليلة وإيجابية، والعبارات البديلة مناسبة للموقف.'] } },
+
+/* ===== مقطع تعليمي قصير ===== */
+{ cat: 'video', title: 'حزمة مقطع قصير: نص ولوحة قصة وترجمة نصية', use: 'كل ما تحتاجه قبل التصوير أو التوليد: سيناريو، وجدول لقطات، وملف SRT، وبرومبتات.', p: {
+  role: 'أنت كاتب سيناريو تعليمي ومخرج مقاطع قصيرة ميسّرة الوصول.',
+  task: '1. اكتب نص المقطع بجمل قصيرة.\n2. أعدّ لوحة القصة في جدول أعمدته: رقم اللقطة | ما يظهر بصريًا | النص على الشاشة | الكلام أو الترجمة النصية | المدة بالثواني.\n3. اكتب الترجمة النصية بتوقيتاتها بصيغة SRT.\n4. اكتب برومبت توليد صورة أو فيديو لكل لقطة، بوصف ثابت للشخصيات والأسلوب، دون نص داخل الصورة المولّدة (يُضاف النص في المونتاج).\n5. اختم بسؤالين للتحقق من الفهم بعد المشاهدة.',
+  context: 'مقطع مدته [60–90] ثانية عن [الموضوع]. طريقة الإنتاج: [تصوير بالجوال / صور مولّدة ثم مونتاج / أداة توليد فيديو].',
+  limits: VID_ACCESS.concat(['لا تطلب محاكاة شخص حقيقي أو صوته.']),
+  output: 'السيناريو، ثم جدول لوحة القصة، ثم ملف SRT في كتلة كود، ثم برومبتات اللقطات مرقّمة، ثم أسئلة الفهم.',
+  check: ['مجموع مدد اللقطات يساوي المدة المطلوبة تقريبًا.', 'توقيتات SRT متسلسلة، ولا يزيد السطر على 42 حرفًا تقريبًا، ولا يُعرض أقل من ثانيتين.'] } },
+{ cat: 'video', title: 'برومبتات صور ولقطات متسقة لأدوات التوليد', use: 'عندما تكون لوحة القصة جاهزة وتريد صورًا أو لقطات بشخصيات ثابتة.', p: {
+  role: 'أنت مخرج فني يكتب برومبتات دقيقة لأدوات توليد الصور والفيديو.',
+  task: '1. اكتب «بطاقة هوية بصرية» ثابتة: الأسلوب، ولوحة الألوان، ووصف كل شخصية وهمية (العمر التقريبي، واللباس المحتشم، وغطاء الرأس أو تسريحة الشعر، والملامح العامة)، والإضاءة.\n2. اكتب لكل لقطة برومبتًا مستقلًا يبدأ ببطاقة الهوية ثم يصف: المشهد، والفعل، وزاوية الكاميرا، وتعبير الوجه، ونسبة الأبعاد [16:9 أو 9:16].\n3. اكتب لكل لقطة «برومبتًا سلبيًا» بما يجب تجنبه: نص داخل الصورة، وأيدٍ مشوّهة، وشعارات تجارية، ووجوه أشخاص حقيقيين.\n4. نبّه على اللقطات التي يصعب توليدها بدقة (مثل الإشارات اليدوية أو حركة الفم الدقيقة) واقترح تصويرها بشريًا بإذن.',
+  context: 'لوحة القصة لمقطع تعليمي:\n"""\n[الصق جدول اللقطات]\n"""\nسأستخدم أداة توليد [صور / فيديو] تسمح جهة عملي باستخدامها.',
+  goal: 'صور أو لقطات متسقة الشخصيات والأسلوب، تخدم الفكرة التعليمية لكل لقطة.',
+  limits: ['لا تحاكِ شخصًا حقيقيًا أو مشهورًا أو صوته، ولا أسلوب فنان معاصر باسمه.', 'لا تولّد إشارات لغة الإشارة السعودية ولا حركة فم مخصصة لقراءة الشفاه؛ هذه تُصوَّر بشريًا بإذن وتُراجَع.'],
+  output: 'بطاقة الهوية البصرية، ثم جدول: رقم اللقطة | البرومبت | البرومبت السلبي | ملاحظة تنفيذ.',
+  check: ['بطاقة الهوية مكررة حرفيًا في بداية كل برومبت.'] } },
+{ cat: 'video', title: 'ترجمة نصية ومصطلحات على الشاشة لمقطع جاهز', use: 'لمقطع تملك حق استخدامه: ترجمة مطابقة، ونسخة مبسطة، ومصطلحات تظهر على الشاشة.', p: {
+  role: 'أنت مختص في الترجمة النصية (captions) وإتاحة المقاطع التعليمية للصم وضعاف السمع.',
+  task: '1. اكتب ترجمة نصية مطابقة للكلام بصيغة SRT، مع وصف الأصوات المهمة بين معقوفين مثل [جرس الحصة].\n2. اكتب نسخة ترجمة مبسطة بالتوقيتات نفسها لمستوى القراءة المبتدئ.\n3. استخرج 5 مصطلحات أساسية مشكولة لتظهر على الشاشة عند ورودها، مع توقيت كل منها.\n4. اقترح 3 أسئلة فهم تُجاب دون الاعتماد على الصوت.',
+  context: 'نص مقطع تعليمي أملك حق استخدامه، ومصدره: [المصدر]:\n"""\n[الصق النص المنطوق مع توقيتات تقريبية إن وُجدت]\n"""',
+  goal: 'أن يصل محتوى المقطع كاملًا إلى المتعلمين الصم وضعاف السمع دون الاعتماد على الصوت.',
+  limits: VID_ACCESS,
+  output: 'ملفا SRT (المطابق ثم المبسّط) كلٌّ في كتلة كود، ثم جدول المصطلحات وتوقيتاتها، ثم أسئلة الفهم.',
+  check: ['الترجمة المطابقة لا تحذف أي معلومة علمية.', 'كل سطر ترجمة يبقى ثانيتين على الأقل.'] } },
+
+/* ===== صفحة كتاب إلى موشن جرافيك ===== */
+{ cat: 'motion', title: 'من صفحة الكتاب إلى خطة موشن جرافيك', use: 'الصق نص الصفحة لتحصل على الأفكار الرئيسية وخطة مشاهد موثّقة بالمرجع.', p: {
+  role: 'أنت مصمم موشن جرافيك تعليمي يبسّط المحتوى العلمي دون الإخلال بدقته.',
+  task: '1. استخرج 3–5 أفكار رئيسية من النص فقط، واذكر الجملة التي استندت إليها كل فكرة.\n2. حوّل الأفكار إلى 4–7 مشاهد في جدول: المشهد | الفكرة | العناصر المرئية | الحركة (ظهور، انتقال، تكبير، تسلسل أسهم) | النص على الشاشة | المدة.\n3. اقترح لكل مشهد رمزًا أو رسمًا بسيطًا يمكن رسمه بأشكال هندسية.\n4. اختم بمشهد تلخيص وسؤال تحقق واحد.',
+  context: BOOK,
+  goal: '[مثال: أن تشرح المتعلمة الفكرة الرئيسية للصفحة بجملة واحدة أو باختيار صورة بعد المشاهدة].',
+  limits: ['لا تضف معلومات علمية غير موجودة في الصفحة؛ إن رأيت إضافة ضرورية فضعها في قسم منفصل بعنوان «اقتراح خارج الصفحة» ليقرره المعلم/المعلمة.', 'اذكر المرجع في المشهد الأخير: [اسم الكتاب، الصف، الصفحة].', 'النص على الشاشة لا يزيد على 7 كلمات في المشهد.'],
+  output: 'قائمة الأفكار مع الجمل المستند إليها، ثم جدول المشاهد، ثم سؤال التحقق مع إجابته.',
+  check: ['كل مشهد يمكن تتبّعه إلى جملة في الصفحة.'] } },
+{ cat: 'motion', title: 'صفحة موشن جرافيك متحركة في ملف HTML واحد', use: 'يحوّل الصفحة إلى عرض متحرك يعمل دون إنترنت بأزرار تحكم.', p: {
+  role: 'أنت مصمم موشن جرافيك تعليمي ومطوّر واجهات ويب.',
+  task: '1. إن لم يُرفق جدول مشاهد، فاستخرج الأفكار الرئيسية من الصفحة وابنِ منها 4–7 مشاهد.\n2. ابنِ صفحة HTML واحدة تعرض المشاهد متتابعة بحركات CSS هادئة (ظهور تدريجي، انزلاق، رسم أسهم، تكبير) ورسومات SVG مرسومة داخل الملف.\n3. أضف الأزرار: «تشغيل / إيقاف مؤقت»، «المشهد السابق»، «المشهد التالي»، «إعادة»، ومؤشر «المشهد 2 من 6».\n4. يظهر نص كل مشهد مكتوبًا بخط كبير، ولا يعتمد العرض على الصوت.\n5. عند تفعيل prefers-reduced-motion تُعرض المشاهد ثابتة دون حركة.\n6. اكتب المرجع في المشهد الأخير.',
+  context: BOOK + '\nإن أعددت جدول مشاهد سابقًا فالصقه هنا: [جدول المشاهد، اختياري].',
+  goal: '[مثال: أن تشرح المتعلمة الفكرة الرئيسية للصفحة بجملة واحدة أو باختيار صورة بعد المشاهدة].',
+  limits: WEB_BASE.concat(['لا وميض أكثر من 3 مرات في الثانية.', 'لا تضف معلومات غير موجودة في الصفحة؛ ضع أي إضافة في قسم «اقتراح خارج الصفحة».']),
+  output: WEB_OUT,
+  check: ['كل مشهد مرتبط بجملة في الصفحة، والمرجع ظاهر.', 'أزرار التحكم تعمل، ولا يحتوي الملف أي رابط خارجي يبدأ بـ http.'] } },
+{ cat: 'motion', title: 'لوحة قصة لأداة فيديو من صفحة الكتاب', use: 'عندما تريد إنتاج المقطع بأداة فيديو أو رسوم متحركة بدل صفحة ويب.', p: {
+  role: 'أنت مصمم موشن جرافيك تعليمي يكتب لوحات قصة دقيقة لأدوات الفيديو.',
+  task: '1. استخرج الأفكار الرئيسية مع الجمل المستند إليها.\n2. أعدّ لوحة قصة في جدول: اللقطة | الوصف البصري | الحركة | النص على الشاشة | الترجمة النصية | المدة.\n3. اكتب لكل لقطة برومبتًا لأداة توليد فيديو أو رسوم متحركة، بأسلوب بصري ثابت، دون نص داخل اللقطة المولّدة.\n4. اكتب الترجمة النصية بصيغة SRT.',
+  context: BOOK,
+  goal: '[مثال: أن تشرح المتعلمة الفكرة الرئيسية للصفحة بجملة واحدة أو باختيار صورة بعد المشاهدة].',
+  limits: ['لا تضف معلومات علمية غير موجودة في الصفحة.', 'اذكر المرجع في اللقطة الأخيرة: [اسم الكتاب، الصف، الصفحة].'].concat(VID_ACCESS),
+  output: 'الأفكار الرئيسية، ثم جدول لوحة القصة، ثم برومبتات اللقطات مرقّمة، ثم ملف SRT في كتلة كود.',
+  check: ['كل لقطة مرتبطة بجملة في الصفحة، ومجموع المدد منطقي.'] } },
+
+/* ===== التكييف والفروق الفردية وإمكانية الوصول ===== */
+{ cat: 'adapt', title: 'تكييف نشاط لثلاثة مستويات دعم', use: 'هدف واحد بثلاثة مستويات دعم، مع معيار انتقال واضح.', p: {
+  role: 'أنت مختص في التربية الخاصة وتكييف المناهج والفروق الفردية.',
+  task: '1. أبقِ الهدف نفسه في المستويات الثلاثة.\n2. المستوى 1 (دعم مكثّف): خياران فقط، وصور ورموز، وتعليمات من خطوة واحدة، ونموذج محلول.\n3. المستوى 2 (دعم متوسط): 3 خيارات، وتلميح عند الطلب، وتعليمات من خطوتين.\n4. المستوى 3 (دعم خفيف أو إثراء): مهام مفتوحة أو تعليل للإجابة.\n5. اذكر معيار الانتقال بين المستويات (مثل: 4 من 5 صحيحة في محاولتين متتاليتين).',
+  context: 'نشاط أستخدمه:\n"""\n[الصق النشاط أو صِفه]\n"""',
+  aud: '[صف التفاوت باختصار دون أسماء، مثل: بعض المتعلمين يقرأ جملًا قصيرة، وبعضهم يحتاج صورًا ودعمًا مباشرًا]. مستوى الدعم مستقل عن العمر والصف.',
+  goal: '[الهدف الحالي للنشاط]، ويبقى واحدًا في المستويات الثلاثة.',
+  limits: ['لا تخفض الهدف نفسه؛ غيّر الدعم وطريقة العرض والإجابة فقط.'],
+  output: 'جدول مقارنة: العنصر | المستوى 1 | المستوى 2 | المستوى 3 (التعليمات، المحتوى، الدعم، طريقة الإجابة، معيار النجاح)، ثم النشاط مكتوبًا لكل مستوى جاهزًا للنسخ.',
+  check: ['الهدف واحد في المستويات الثلاثة، والفرق بينها واضح.'] } },
+{ cat: 'adapt', title: 'نسخة بصرية أولًا للصم وضعاف السمع', use: 'يزيل الاعتماد على الصوت ويبسّط التعليمات ويحدد مواضع مقاطع الإشارة.', p: {
+  role: 'أنت مختص في تعليم الصم وضعاف السمع وإتاحة المحتوى بصريًا.',
+  task: '1. أزل أي اعتماد على الصوت: كل تعليمة أو تغذية راجعة أو صوت مهم يصبح نصًا مكتوبًا أو رمزًا أو صورة.\n2. بسّط التعليمات إلى جمل من 5–8 كلمات بترتيب واضح، مع رمز لكل خطوة (👀 انظر، ✋ اختر، ✔ تحقّق).\n3. شكّل المفردات المستهدفة، وضع بجانب كل مفردة صورة أو رمزًا مقترحًا.\n4. أضف ترجمة نصية لأي مقطع، وإن ظهر متحدث فاطلب لقطة أمامية تُظهر الوجه والفم بوضوح.\n5. ضع علامة [مكان مقطع لغة الإشارة] حيث يفيد.\n6. اقترح طريقة إجابة لا تتطلب النطق (اختيار صورة، أو كتابة، أو إشارة).',
+  context: 'نشاط أو درس:\n"""\n[الصق النص]\n"""',
+  aud: 'متعلمون صم وضعاف سمع بوسائل تواصل مختلفة (لغة إشارة، قراءة شفاه، كتابة، نطق). [أضف أي وصف عام دون أسماء].',
+  goal: 'أن يصل النشاط كاملًا دون الاعتماد على الصوت، مع بقاء الهدف التعليمي الأصلي: [الهدف].',
+  limits: [SSL, 'لا تفترض أن جميع المتعلمين يستخدمون وسيلة تواصل واحدة.'],
+  output: 'النشاط المعدّل كاملًا، ثم جدول: ما تغيّر | السبب، ثم قائمة بمواضع مقاطع الإشارة المطلوبة لمراجعتها من مختص.',
+  check: ['لا توجد تعليمة أو معلومة تصل بالصوت فقط.'] } },
+{ cat: 'adapt', title: 'فحص إمكانية الوصول لصفحة نشاط وإصلاحها', use: 'الصق كود صفحة نشاط لتحصل على تقرير وإصلاح دون تغيير التصميم.', p: {
+  role: 'أنت مختص في إمكانية الوصول للويب (WCAG) ومطوّر واجهات عربية.',
+  task: 'افحص الصفحة وأصلحها دون تغيير المحتوى أو التصميم العام:\n1. كل عنصر قابل للنقر <button> أو رابط حقيقي، ويعمل بلوحة المفاتيح، وله إطار تركيز ظاهر.\n2. تباين النص والخلفية 4.5:1 على الأقل للنص العادي.\n3. التغذية الراجعة مكتوبة داخل aria-live ولا تعتمد على اللون أو الصوت وحده.\n4. الصور لها نص بديل عربي، والصفحة lang="ar" dir="rtl".\n5. لا تمرير أفقي على عرض 360px، والنص 18px فأكثر، والأزرار 44px فأكثر.\n6. الحركة تحترم prefers-reduced-motion، ولا وميض.',
+  context: 'كود صفحة نشاط تفاعلي:\n"""\n[الصق الكود]\n"""',
+  goal: 'أن يستطيع كل متعلم استخدام الصفحة بلوحة المفاتيح أو اللمس، ودون الاعتماد على الصوت أو اللون.',
+  limits: ['لا تضف مكتبات أو روابط خارجية.', 'لا تغيّر المحتوى التعليمي.'],
+  output: 'جدول: المشكلة | المعيار | الإصلاح، ثم الملف كاملًا بعد الإصلاح في كتلة كود واحدة دون اختصار.',
+  check: ['كل بند من البنود الستة فُحص وذُكرت نتيجته.'] } },
+
+/* ===== مراجعة وتحسين ===== */
+{ cat: 'review', title: 'مراجعة دقة المحتوى العلمي واللغوي', use: 'قبل الاستخدام: يقارن المحتوى بمرجعك ويصنّف كل معلومة.', p: {
+  role: 'أنت مراجع علمي ولغوي متخصص في [المادة] للمرحلة [ ].',
+  task: '1. قارن كل معلومة بالمرجع المذكور، وصنّفها: صحيحة / تحتاج تدقيقًا / خاطئة.\n2. راجع كل سؤال: هل له إجابة صحيحة واحدة؟ هل الخيارات الخاطئة معقولة وغير مضللة؟ هل التغذية الراجعة دقيقة؟\n3. راجع الإملاء والنحو والتشكيل.\n4. راجع ملاءمة اللغة لمستوى المتعلمين.\n5. اقترح تصحيحًا لكل مشكلة دون تغيير ما هو سليم.',
+  context: 'محتوى نشاط أو قصة أو مقطع أعددته بمساعدة الذكاء الاصطناعي:\n"""\n[الصق المحتوى]\n"""\nالمرجع المعتمد: [الكتاب المدرسي، الصف، الصفحة].',
+  goal: 'محتوى دقيق علميًا ولغويًا قبل عرضه على المتعلمين.',
+  limits: ['لا تقدّم ظنًّا على أنه حقيقة؛ إن لم تكن متأكدًا فصنّف المعلومة «تحتاج تدقيقًا» واذكر ما يجب التحقق منه.', 'لا تُعِد كتابة المحتوى كاملًا.'],
+  output: 'جدول: الموضع | النص الحالي | المشكلة | التصحيح المقترح | درجة الثقة، ثم ملخص من 3 أسطر.',
+  check: ['كل تصحيح مستند إلى المرجع أو إلى قاعدة لغوية واضحة.'] } },
+{ cat: 'review', title: 'إصلاح التفاعلات المعطلة دون إعادة تصميم', use: 'عندما لا يعمل زر أو لا تُحسب النتيجة: إصلاح محدود مع خطوات اختبار.', p: {
+  role: 'أنت مطوّر واجهات ويب يصلح الأعطال بأقل تعديل ممكن.',
+  task: '1. حدّد سبب كل مشكلة في سطر.\n2. افحص بقية التفاعلات: كل زر، والإجابة الصحيحة والخاطئة، وإعادة المحاولة، والنتيجة، وإعادة البدء.\n3. أصلح بأقل تعديل ممكن.',
+  context: 'كود نشاط تفاعلي:\n"""\n[الصق الكود]\n"""\nالمشكلات التي لاحظتها: [مثل: زر «التالي» لا يعمل بعد السؤال الأخير، والنتيجة لا تُصفَّر].',
+  goal: 'أن تعمل كل تفاعلات النشاط كما صُمّمت، دون تغيير شكله أو محتواه.',
+  limits: ['لا تغيّر التصميم أو الألوان أو المحتوى أو بنية الصفحة.', 'لا تضف مكتبات أو روابط خارجية.'],
+  output: 'جدول: المشكلة | السبب | الإصلاح، ثم الملف كاملًا في كتلة كود واحدة دون اختصار، ثم 5 خطوات اختبار يدوي.',
+  check: ['تتبّعت كل تفاعل بعد الإصلاح ولم يظهر عطل جديد.'] } },
+{ cat: 'review', title: 'مراجعة المنتج ببطاقة الفحص وخطة تحسين', use: 'يقيّم المنتج ببنود بطاقة الفحص ويقترح تحسينًا واحدًا ذا أولوية وينفّذه.', p: {
+  role: 'أنت مراجع جودة تعليمية يقيّم المنتجات الرقمية قبل استخدامها مع المتعلمين.',
+  task: 'قيّم المنتج بالبنود التالية، ولكل بند: متحقق / متحقق جزئيًا / غير متحقق، مع دليل من المنتج:\n1. الهدف التعليمي قابل للملاحظة والقياس، والنشاط يقيسه فعلًا.\n2. الإجابات والتغذية الراجعة دقيقة.\n3. جميع الأزرار والانتقالات وإعادة المحاولة تعمل.\n4. اللغة العربية صحيحة والتشكيل في موضعه والاتجاه من اليمين إلى اليسار.\n5. يناسب قدرات المتعلمين وإمكانية الوصول، ولا يعتمد على الصوت وحده.\n6. لا بيانات شخصية ولا مواد غير مرخّصة.\nثم اقترح تحسينًا واحدًا ذا أولوية قصوى وتحسينين إضافيين، ونفّذ التحسين الأول إن كان المنتج كودًا.',
+  context: 'منتج تعليمي أعددته:\n"""\n[الصق الكود أو المحتوى أو صِفه]\n"""\nملاحظات التجربة: [ماذا لاحظت عند التجربة].',
+  goal: '[هدف المنتج القابل للقياس]، مع تحسين واحد على الأقل قبل الاستخدام.',
+  limits: ['لا تعِد تصميم المنتج كاملًا؛ التحسين محدد وقابل للاختبار.'],
+  output: 'جدول البطاقة، ثم التحسينات مرتبة بالأولوية، ثم (إن كان المنتج كودًا) الملف كاملًا بعد التحسين الأول، ثم «ما الذي يجب إعادة اختباره».',
+  check: ['كل حكم في الجدول مدعوم بدليل محدد من المنتج.'] } },
+
+/* ===== نشر النشاط ومشاركته برابط ===== */
+{ cat: 'share', title: 'تحويل ملف النشاط إلى رابط يتحدّث في مكانه', use: 'خطوات عامة لنشر ملف HTML واحد على خدمة استضافة مواقع، وتحديثه دون تغيير الرابط.', p: {
+  role: 'أنت مختص في نشر صفحات الويب الثابتة، تشرح لمعلم/معلمة غير متخصص خطوات واضحة.',
+  task: '1. افحص ملف النشاط المرفق وتأكد أنه يعمل وحده: ملف واحد، لا روابط خارجية، لا بيانات طلاب، لا نماذج تجمع بيانات. اذكر أي مشكلة واقترح إصلاحها قبل النشر.\n2. اشرح الخطوات العامة لنشره على خدمة استضافة مواقع ثابتة: تسمية الملف index.html، ورفعه أو سحبه إلى الخدمة، والحصول على الرابط.\n3. اشرح كيف أحدّث النشاط لاحقًا مع بقاء الرابط نفسه: رفع النسخة الجديدة إلى الموقع نفسه (إعادة نشر)، لا إنشاء موقع جديد.\n4. اقترح طريقة لتسمية النسخ (مثل: activity-v1، activity-v2) وحفظ نسخة غير متصلة على جهازي قبل كل تحديث.\n5. اكتب قائمة فحص قبل المشاركة وبعد كل تحديث.',
+  context: 'لديّ نشاط تفاعلي في ملف HTML واحد يعمل دون إنترنت:\n"""\n[الصق كود الملف أو صِفه]\n"""\nأريد مشاركته برابط مع [المتعلمين / الزملاء] عبر خدمة استضافة مواقع تسمح جهة عملي باستخدامها.',
+  aud: 'معلم أو معلمة دون خبرة تقنية، ثم متعلمون يفتحون الرابط من الجوال أو الحاسوب: ' + AUD,
+  goal: 'رابط واحد ثابت يفتح النشاط على الجوال والحاسوب، ويتحدّث في مكانه عند نشر نسخة جديدة.',
+  limits: SHARE_LIMITS,
+  output: 'جدول نتيجة فحص الملف، ثم خطوات النشر مرقّمة، ثم خطوات التحديث دون تغيير الرابط، ثم قائمة الفحص قبل المشاركة (تتضمن: لا بيانات طلاب، تجربة الرابط على الجوال، حفظ نسخة غير متصلة).',
+  check: ['الخطوات عامة ولا تشترط خدمة بعينها.', 'قائمة الفحص تشمل تجربة الرابط على جوال فعلي وحفظ نسخة غير متصلة.'] } },
+{ cat: 'share', title: 'فحص ما قبل المشاركة ورسالة تعريف بالرابط', use: 'تدقيق أخير للملف قبل إرسال الرابط، مع رسالة قصيرة تشرح النشاط لمن سيفتحه.', p: {
+  role: 'أنت مراجع جودة وخصوصية للمحتوى التعليمي الرقمي.',
+  task: '1. افحص الملف بندًا بندًا: لا أسماء أو صور أو أصوات أو بيانات طلاب؛ لا نماذج أو حقول تجمع بيانات؛ لا روابط أو مكتبات خارجية؛ العنوان ووسم «نشاط تجريبي» واضحان؛ المحتوى الوهمي والوسائط المولّدة موسومة.\n2. اكتب خطة تجربة سريعة للرابط على جوال وحاسوب: الفتح، وكل زر، وإعادة المحاولة، والنتيجة، والعرض دون تمرير أفقي.\n3. اكتب رسالة تعريف قصيرة (3–4 أسطر) ترافق الرابط: ما النشاط، ولمن، وكم يستغرق، وأنه لا يطلب أي بيانات.\n4. ذكّرني بحفظ نسخة غير متصلة من الملف المنشور.',
+  context: 'نشاط في ملف HTML واحد سأشارك رابطه بعد نشره على خدمة استضافة مواقع:\n"""\n[الصق كود الملف]\n"""\nسيصل الرابط إلى: [المتعلمين / الزملاء].',
+  aud: 'المعلم/المعلمة أولًا، ثم من سيفتح الرابط: ' + AUD,
+  goal: 'ألا يُشارَك الرابط إلا بعد التأكد من الخصوصية وعمل النشاط على الجوال والحاسوب.',
+  limits: SHARE_LIMITS,
+  output: 'جدول الفحص: البند | النتيجة | الإجراء المطلوب، ثم خطة التجربة، ثم رسالة التعريف جاهزة للنسخ.',
+  check: ['لم يُترك بند خصوصية دون نتيجة.', 'رسالة التعريف لا تطلب أي بيانات من المتلقي.'] } }
+];
+
+/* ---------- أدوات الذكاء الاصطناعي (مشتركة بين الخطوات والمكتبة)
+   q = يقبل البرومبت في الرابط (?q=)؛ وإلا يُنسخ البرومبت ثم تُفتح الأداة ---------- */
+var OTHER_TOOL = 'أداة أخرى';
+var TOOLS = [
+  { k: 'ChatGPT', url: 'https://chatgpt.com/', q: true },
+  { k: 'Claude', url: 'https://claude.ai/new', q: true },
+  { k: 'Copilot', url: 'https://copilot.microsoft.com/', q: true },
+  { k: 'Gemini', url: 'https://gemini.google.com/app', q: false },
+  { k: OTHER_TOOL, url: '', q: false }
+];
+/* الروابط الطويلة جدًا قد ترفضها بعض الأدوات؛ عندها تُفتح الأداة دون ?q= ويبقى البرومبت منسوخًا */
+var MAX_URL = 12000;
+function aiUrl(base, prompt) {
+  var u = base + '?q=' + encodeURIComponent(prompt);
+  return u.length <= MAX_URL ? u : base;
+}
+function toolMsg(t, href) {
+  if (!t.url) return '✓ نُسخ البرومبت. الصقه في أي أداة ذكاء اصطناعي تثق بها، ثم أرسله.';
+  if (href.indexOf('?q=') !== -1) return '✓ فُتح ' + t.k + ' في تبويب جديد، ونُسخ البرومبت أيضًا؛ إن لم يظهر في خانة الكتابة فالصقه ثم أرسله.';
+  return '✓ نُسخ البرومبت وفُتح ' + t.k + ' في تبويب جديد؛ الصقه في خانة الكتابة ثم أرسله.';
+}
+
+/* ---------- عرض المكتبة والبحث والتصفية ---------- */
+function norm(s) {
+  return String(s).replace(/[ً-ٰٟـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase();
+}
+var catName = {}; CATS.forEach(function (c) { catName[c[0]] = c[1]; });
+var activeCat = 'all';
+var cards = [];
+
+LIB.forEach(function (item, i) {
+  item.text = build(item.p);
+  var art = document.createElement('article');
+  art.className = 'card';
+  var pill = document.createElement('span'); pill.className = 'pill'; pill.textContent = catName[item.cat];
+  var h = document.createElement('h3'); h.textContent = item.title; h.id = 'pt-' + i;
+  art.setAttribute('aria-labelledby', h.id);
+  var use = document.createElement('p'); use.className = 'use'; use.textContent = item.use;
+  var row = document.createElement('div'); row.className = 'row';
+  var b = document.createElement('button'); b.type = 'button'; b.textContent = 'نسخ البرومبت';
+  b.setAttribute('aria-describedby', h.id);
+  var st = document.createElement('span'); st.className = 'copy-status'; st.setAttribute('role', 'status'); st.setAttribute('aria-live', 'polite');
+  row.append(b);
+  var det = document.createElement('details');
+  var sum = document.createElement('summary'); sum.textContent = 'عرض النص كاملًا';
+  var pre = document.createElement('pre'); pre.tabIndex = -1; pre.textContent = item.text;
+  det.append(sum, pre);
+  b.addEventListener('click', function () { copyText(item.text, pre, st, b); });
+  /* أزرار الأدوات: استبدل ما بين [ ] داخل الأداة قبل الإرسال */
+  var tl = document.createElement('div'); tl.className = 'tools lib-tools'; tl.setAttribute('role', 'group'); tl.setAttribute('aria-label', 'افتح هذا البرومبت في أداة ذكاء اصطناعي');
+  TOOLS.forEach(function (t) {
+    if (!t.url) return;
+    var a = document.createElement('a');
+    a.className = 'btn btn-ai'; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.href = t.q ? aiUrl(t.url, item.text) : t.url;
+    a.textContent = t.k + ' ↗';
+    a.setAttribute('aria-label', 'افتح «' + item.title + '» في ' + t.k + ' (تبويب جديد، ويُنسخ البرومبت)');
+    a.addEventListener('click', function () {
+      a.href = t.q ? aiUrl(t.url, item.text) : t.url;
+      copyText(item.text, pre, st, null, toolMsg(t, a.href) + ' استبدل ما بين [ ] بما يناسبك.');
+    });
+    tl.appendChild(a);
+  });
+  art.append(pill, h, use, row, tl, st, det);
+  $('libList').appendChild(art);
+  cards.push({ el: art, cat: item.cat, hay: norm(item.title + ' ' + item.use + ' ' + catName[item.cat] + ' ' + item.text) });
+});
+
+function setLibCat(id) {
+  activeCat = id;
+  Array.prototype.forEach.call($('libChips').children, function (x) { x.setAttribute('aria-pressed', x.dataset.cat === id ? 'true' : 'false'); });
+  filterLib();
+}
+function chip(id, label) {
+  var c = document.createElement('button');
+  c.type = 'button';
+  c.textContent = label;
+  c.dataset.cat = id;
+  c.setAttribute('aria-pressed', id === activeCat ? 'true' : 'false');
+  c.addEventListener('click', function () { setLibCat(id); });
+  $('libChips').appendChild(c);
+}
+chip('all', 'الكل');
+CATS.forEach(function (c) { chip(c[0], c[1]); });
+
+function filterLib() {
+  var words = norm($('libSearch').value).split(/\s+/).filter(Boolean);
+  var shown = 0;
+  cards.forEach(function (c) {
+    var ok = (activeCat === 'all' || c.cat === activeCat) && words.every(function (w) { return c.hay.indexOf(w) !== -1; });
+    c.el.hidden = !ok;
+    if (ok) shown++;
+  });
+  $('parentHelpLib').hidden = activeCat !== 'family';
+  $('libCount').textContent = shown
+    ? 'يظهر ' + shown + ' من ' + cards.length + ' برومبت.'
+    : 'لا توجد نتائج. جرّب كلمة أخرى أو اختر «الكل».';
+}
+$('libSearch').addEventListener('input', filterLib);
+
+/* دليل «ابدأ بهدوء» لولي الأمر: نسخة في الخطوة 1 ونسخة في تصنيف «للأسرة» */
+['parentHelpS1', 'parentHelpLib'].forEach(function (id) { $(id).appendChild($('parentHelpTpl').content.cloneNode(true)); });
+filterLib();
+
+
+/* ---------- صانع البرومبت بالكتابة الحرة (أسماء مسبوقة بـ adv لتفادي التعارض) ---------- */
+var ADV_USERS = {
+  teacher: { rev: 'المعلم/المعلمة', aud: function (g, L) { return 'متعلمو ' + g + ': ' + L + '. مستوى الدعم مستقل عن العمر والصف.'; }, place: 'يُستخدم في الصف.' },
+  special: { rev: 'الأخصائي/الأخصائية', aud: function (g, L) { return 'متعلمون من ذوي الاحتياجات الخاصة في ' + g + ': ' + L + '، بوصف عام دون أسماء أو تشخيص. مستوى الدعم مستقل عن العمر والصف.'; }, place: 'يُستخدم في جلسة تربية خاصة أو في الصف.', role: '، مع خبرة في التربية الخاصة والفروق الفردية' },
+  parent: { rev: 'ولي الأمر', aud: function (g, L) { return 'طفلي في ' + g + ': ' + L + '. أنا ولي أمر ولست متخصصًا، ونسمّي الطفل باسم مستعار.'; }, place: 'أستخدمه مع طفلي في البيت.', role: '، وتخاطب ولي أمر غير متخصص', style: true },
+  student: { rev: 'المشرف أو المدرب', aud: function (g, L) { return 'متعلمو ' + g + ': ' + L + '. مستوى الدعم مستقل عن العمر والصف.'; }, place: 'أعدّه ضمن مقرري الجامعي أو تدريبي الميداني، وأريد أن أتعلم من طريقتك.', task: '\n5. اشرح في 3 أسطر سبب أهم قراراتك في التصميم لأتعلم منها.' },
+  other: { rev: 'من سيستخدمه', aud: function (g, L) { return 'متعلمو ' + g + ': ' + L + '. مستوى الدعم مستقل عن العمر والصف.'; }, place: 'يُستخدم في موقف تعليمي.' }
+};
+function advMakePrompt() {
+  var v = function (id) { return $(id).value.trim() || '[ ]'; };
+  var u = ADV_USERS[$('advUser').value] || ADV_USERS.teacher;
+  var t = v('advTopic'), g = v('advGrade'), L = v('advLearners'), a = v('advActivity'), c = v('advCount'), s = v('advSupport'), type = $('advOutType').value;
+  var limits, output, role;
+  var supportLimits = ['مستوى الدعم المطلوب: ' + s + '.'];
+  if (/بصرية|سمع|ترجمة/.test(s + ' ' + L)) supportLimits.push(SSL);
+  if ($('advUser').value === 'special') supportLimits.push('أي محتوى علاجي (نطق ولغة) يراجعه أخصائي مؤهل قبل الاستخدام، ولا تدّعِ التشخيص.');
+  var webShort = [
+    'ملف HTML واحد يضم CSS وJavaScript، دون مكتبات أو روابط خارجية، ويعمل على الجوال دون تمرير أفقي.',
+    'واجهة عربية من اليمين إلى اليسار، ونص لا يقل عن 20px، وأزرار كبيرة، وتغذية راجعة مكتوبة لا تعتمد على اللون أو الصوت وحدهما.'
+  ];
+  var noDrag = /مطابقة|ترتيب|تصنيف/.test(a) ? ['لا تستخدم السحب والإفلات؛ كل تفاعل بالنقر أو بلوحة المفاتيح.'] : [];
+  if (type === 'html') {
+    role = 'مصمم تعليمي ومطوّر واجهات ويب متمرّس في الأنشطة العربية الميسّرة الوصول';
+    limits = supportLimits.concat(noDrag, webShort);
+    output = 'الهدف في سطر، ثم الملف كاملًا في كتلة كود واحدة دون اختصار، ثم طريقة التشغيل في سطر، ثم 3 بنود يتحقق منها ' + u.rev + ' قبل الاستخدام.';
+  } else if (type === 'app') {
+    role = 'مهندس منتجات تعليمية يبني تطبيقًا مصغّرًا من مواصفة واضحة';
+    limits = supportLimits.concat(noDrag, ['بيانات تجريبية وهمية معلَنة في الواجهة، دون قاعدة بيانات أو تسجيل دخول أو مفاتيح API خارجية.', 'واجهة عربية من اليمين إلى اليسار بأزرار كبيرة، تعمل على الجوال والحاسوب.']);
+    output = 'نفّذ التطبيق بصفحات: الرئيسية، والنشاط، والنتيجة، ودليل الاستخدام؛ ثم قائمة الملفات، ومعايير القبول مع حالة كل منها (الأزرار تعمل، والتغذية الراجعة فورية، والنتيجة صحيحة، ولا تمرير أفقي على 360px).';
+  } else {
+    role = 'مصمم تعليمي خبير في الأنشطة الميسّرة الوصول';
+    limits = supportLimits.concat(noDrag);
+    output = 'الهدف في سطر، ثم جدول: الرقم | المهمة | الإجابة الصحيحة | التغذية الراجعة للخطأ الشائع | الوسيلة البصرية، ثم خطوات التنفيذ، ثم 3 بنود يتحقق منها ' + u.rev + '.';
+  }
+  limits = limits.concat([
+    'لا تستخدم بيانات شخصية: لا أسماء حقيقية ولا صور ولا أصوات لطلاب أو أطفال، ولا تجمع أي بيانات ولا ترسلها.',
+    'لا تستخدم صورًا أو وسائط محمية الحقوق؛ استخدم رموزًا تعبيرية أو رسومات SVG بسيطة.',
+    'ما تقدّمه مسودة يراجعها ' + u.rev + ' ويعتمدها قبل الاستخدام.',
+    'إن نقصتك معلومة فافترض أبسط افتراض واذكره في سطر، ثم أكمل دون أن تتوقف للسؤال.'
+  ]);
+  var n = Number(c) || 5;
+  return [
+    'الدور:\nتصرّف ك' + role + (u.role || '') + '.',
+    'المهمة:\n1. صمّم نشاط «' + a + '» من ' + c + ' أسئلة أو مهام مرتبطة مباشرة بالموضوع.\n2. اكتب تعليمات قصيرة وواضحة، وإجابة صحيحة واحدة لكل مهمة، وتغذية راجعة للصواب وللخطأ الشائع تشرح السبب.\n3. أتِح إعادة المحاولة، واعرض مؤشر تقدم ونتيجة ختامية.' + (u.task ? u.task.replace('5.', '4.') : ''),
+    'السياق:\nالمادة / الموضوع: ' + t + '. ' + u.place,
+    'الجمهور:\n' + u.aud(g, L),
+    'الهدف:\nصُغ هدفًا واحدًا بسيطًا قابلًا للملاحظة من الموضوع، مثل: إجابة صحيحة في ' + (n - 1) + ' من ' + n + ' مهام على الأقل.',
+    'القيود:\n' + bullets(limits),
+    'الأسلوب:\n' + (u.style ? FAMILY_STYLE : 'عربية فصحى واضحة بجمل قصيرة، مع تشكيل الكلمات التي قد تُقرأ خطأً.') + '\nشكل المخرج: ' + output
+  ].join('\n\n') + SIGN;
+}
+function advRefreshPrompt() {
+  var p = advMakePrompt();
+  $('advPromptOutput').textContent = p; $('advBuiltStatus').textContent = '';
+  Array.prototype.forEach.call($('advTools').querySelectorAll('a'), function (a) { a.href = a.dataset.q === '1' ? aiUrl(a.dataset.base, p) : a.dataset.base; });
+}
+$('advMakeBtn').addEventListener('click', advRefreshPrompt);
+['advUser', 'advTopic', 'advGrade', 'advLearners', 'advActivity', 'advCount', 'advSupport', 'advOutType'].forEach(function (id) {
+  $(id).addEventListener('input', advRefreshPrompt);
+  $(id).addEventListener('change', advRefreshPrompt);
+});
+$('advCopyBuilt').addEventListener('click', function () { copyText($('advPromptOutput').textContent, $('advPromptOutput'), $('advBuiltStatus'), $('advCopyBuilt')); });
+/* أزرار الأدوات تحت صانع البرومبت: نسخ ثم فتح الأداة، كما في الخطوة 2 */
+TOOLS.forEach(function (t) {
+  var el = document.createElement(t.url ? 'a' : 'button');
+  el.className = 'btn btn-ai';
+  el.id = 'adv-tool-' + (t.url ? t.k : 'other');
+  if (t.url) { el.dataset.base = t.url; el.dataset.q = t.q ? '1' : '0'; el.href = t.url; el.target = '_blank'; el.rel = 'noopener noreferrer'; el.textContent = t.k + ' ↗'; el.setAttribute('aria-label', 'افتح برومبت الصانع في ' + t.k + ' (تبويب جديد، ويُنسخ البرومبت)'); }
+  else { el.type = 'button'; el.textContent = t.k; el.setAttribute('aria-label', 'أداة أخرى: نسخ برومبت الصانع للصقه في أي أداة'); }
+  el.addEventListener('click', function () {
+    var p = advMakePrompt();
+    if (t.url) el.href = t.q ? aiUrl(t.url, p) : t.url;
+    copyText(p, $('advPromptOutput'), $('advBuiltStatus'), null, toolMsg(t, t.url ? el.href : ''));
+  });
+  $('advTools').appendChild(el);
+});
+advRefreshPrompt();
+$('printBtn').addEventListener('click', function () { window.print(); });
+
+/* ==========================================================
+   المختبر في 3 خطوات: اختر ← أنشئ ← تحقّق
+   ========================================================== */
+var ROLES = [
+  { k: 'teacher', label: 'معلم/ة' },
+  { k: 'special', label: 'أخصائي/ة تربية خاصة' },
+  { k: 'parent', label: 'ولي أمر (الأسرة)' }
+];
+var SUBJECTS = ['عربي', 'رياضيات', 'علوم', 'إنجليزي', 'دراسات إسلامية', 'اجتماعيات', 'تربية خاصة', 'رياض أطفال', 'حاسب', 'أخرى'];
+/* مهارات شائعة يصعب تدريسها، لكل مادة */
+var SKILLS = {
+  'عربي': ['التمييز بين التاء المربوطة والتاء المفتوحة', 'كتابة الهمزة المتوسطة والمتطرفة', 'التمييز بين اللام الشمسية واللام القمرية', 'تحديد الفكرة الرئيسة في النص', 'التمييز بين الفاعل والمفعول به', 'التمييز بين المد والحركات القصيرة', 'استخدام علامات الترقيم'],
+  'رياضيات': ['مقارنة الكسور وترتيبها', 'القيمة المنزلية', 'حقائق الضرب', 'القسمة الطويلة', 'حل المسائل اللفظية', 'الزوايا وأنواعها', 'النسبة والتناسب', 'حل معادلة خطية بمتغير واحد'],
+  'علوم': ['دورة حياة الكائنات الحية', 'حالات المادة وتحولاتها', 'السلاسل والشبكات الغذائية', 'الدائرة الكهربائية البسيطة', 'أجهزة جسم الإنسان ووظائفها', 'دورة الماء في الطبيعة', 'القوى والحركة', 'الخلية النباتية والخلية الحيوانية'],
+  'إنجليزي': ['ربط الحروف بأصواتها (Phonics)', 'المفردات الأساسية للوحدة', 'المضارع البسيط (Present Simple)', 'الماضي البسيط والأفعال الشاذة', 'تكوين أسئلة Wh', 'أدوات التعريف والتنكير a / an / the', 'حروف الجر للمكان', 'فهم نص قصير'],
+  'دراسات إسلامية': ['أحكام النون الساكنة والتنوين', 'أركان الصلاة وواجباتها', 'نواقض الوضوء', 'أركان الإيمان', 'ترتيب أحداث السيرة النبوية', 'آداب المسلم اليومية', 'فهم معاني الآيات المقررة'],
+  'اجتماعيات': ['قراءة الخريطة والاتجاهات', 'مناطق المملكة ومدنها', 'التسلسل الزمني للأحداث التاريخية', 'الهوية الوطنية ورموزها', 'الموارد الطبيعية', 'التضاريس والمناخ', 'الحقوق والواجبات'],
+  'تربية خاصة': ['ربط الحرف بصوته', 'المفردات الوظيفية اليومية', 'فهم تعليمات من خطوتين', 'طلب المساعدة والتواصل الوظيفي', 'ترتيب خطوات مهارة حياتية', 'التمييز البصري للأشكال والألوان', 'مطابقة العدد بالكمية', 'قراءة الشفاه لكلمات مألوفة'],
+  'رياض أطفال': ['التعرف على الألوان', 'الأشكال الهندسية', 'الأعداد من 1 إلى 10', 'الحروف وأصواتها', 'التصنيف حسب خاصية واحدة', 'التعرف على المشاعر والتعبير عنها', 'إكمال الأنماط', 'عادات النظافة الشخصية'],
+  'حاسب': ['مكونات الحاسب', 'الخوارزميات وترتيب الخطوات', 'التكرار (الحلقات)', 'الشروط (إذا… وإلا)', 'المواطنة الرقمية والأمان', 'كلمات المرور القوية', 'تنظيم الملفات والمجلدات', 'جداول البيانات والصيغ'],
+  'أخرى': ['فهم التعليمات وتنفيذها', 'المفردات الأساسية للدرس', 'ترتيب خطوات أو مراحل', 'التمييز بين مفاهيم متشابهة', 'تطبيق قاعدة على أمثلة جديدة', 'التفكير الناقد والاستنتاج']
+};
+var OTHER_SKILL = 'مهارة أخرى';
+var STAGES = ['رياض أطفال', 'ابتدائي', 'متوسط', 'ثانوي'];
+var ACTIVITIES = ['اختيار من متعدد', 'مطابقة', 'ترتيب', 'صح وخطأ', 'سؤال قصير', 'قصة قصيرة'];
+var ACT_RULE = {
+  'اختيار من متعدد': 'لكل مهمة 3 خيارات قصيرة وخيار صحيح واحد.',
+  'مطابقة': 'أزواج تُطابَق بالنقر: ينقر المتعلم عنصرًا ثم ما يطابقه، دون سحب وإفلات.',
+  'ترتيب': 'عناصر تُرتَّب بالنقر بالتتابع أو بزرّي «أعلى» و«أسفل»، دون سحب وإفلات.',
+  'صح وخطأ': 'عبارات قصيرة يُحكم عليها بزرّي «صح» و«خطأ»، وتُصحَّح العبارة الخاطئة في التغذية الراجعة.',
+  'سؤال قصير': 'أسئلة إجابتها كلمة أو رقم في خانة قصيرة، مع قبول الصيغ المتقاربة (الهمزات، والأرقام العربية والهندية).',
+  'قصة قصيرة': 'قصة قصيرة تتضمن المهارة، يتبع كل مشهد سؤال فهم باختيار من متعدد.'
+};
+var SUPPORTS = [
+  { k: 'عادي', label: 'دعم عادي', rule: 'دعم عادي يناسب المرحلة.' },
+  { k: 'بصري', label: 'صور ورموز', rule: 'ادعم كل مهمة أو فقرة برمز تعبيري أو رسم SVG بسيط يوضّح المعنى.' },
+  { k: 'مبسط', label: 'لغة مبسطة', rule: 'جمل قصيرة جدًا ومفردات مألوفة وتعليمات من خطوة واحدة.' },
+  { k: 'تلميحات', label: 'تلميحات متدرجة', rule: 'تلميح بعد المحاولة الخاطئة الأولى، ثم الإجابة مع الشرح بعد الثانية.' },
+  { k: 'صم', label: 'بصري أولًا للصم وضعاف السمع', rule: 'كل المحتوى مكتوب ومصوَّر ولا يعتمد على الصوت إطلاقًا. لا تخترع إشارات بلغة الإشارة السعودية ولا تصفها؛ ضع [مكان مقطع لغة الإشارة] ليُراجعه مختص مؤهل.' }
+];
+/* ماذا تريد من الذكاء الاصطناعي؟ c = خيارات العدد [القيمة، النص الظاهر] */
+var OUTPUTS = [
+  { k: 'html', label: 'نشاط تفاعلي جاهز (صفحة HTML)', act: true, unit: 'المهام',
+    c: [['4', '4 مهام'], ['6', '6 مهام'], ['8', '8 مهام']],
+    desc: 'صفحة ويب واحدة فيها مهام وتصحيح فوري ونتيجة، تفتحها على الجوال أو الحاسوب.',
+    hint: 'جرّب الناتج: اطلب من الأداة «اعرض الصفحة» أو اضغط «معاينة» أو «تشغيل» إن ظهر. ولحفظه: انسخ الكود في ملف باسم activity.html وافتحه في المتصفح.',
+    next: ['زد عدد المهام', 'كبّر الأزرار والخط', 'أضف صورًا ورموزًا', 'غيّر الألوان'] },
+  { k: 'platform', label: 'منصة تعليمية صغيرة (تعلّم/تدرّب/اختبر/تقريري)', act: true, unit: 'تمارين التدريب',
+    c: [['4', '4 تمارين'], ['6', '6 تمارين'], ['8', '8 تمارين']],
+    desc: 'منصة من أربعة أقسام: شرح مبسط، وتدريب، واختبار قصير، وتقرير يُحفظ في الجهاز فقط.',
+    hint: 'اطلب من الأداة «اعرض المنصة»، ثم جرّب كل قسم، واطلب إضافة ميزة واحدة في كل مرة.',
+    next: ['أضف قسمًا للأسرة', 'أضف شارة عند الإنجاز', 'اجعل التقرير قابلًا للطباعة'] },
+  { k: 'pptx', label: 'عرض باوربوينت لدرسي', unit: 'الشرائح',
+    c: [['6', '6 شرائح'], ['8', '8 شرائح'], ['10', '10 شرائح']],
+    desc: 'خطة شرائح بالنص والصور المقترحة وملاحظات الإلقاء، وملف PowerPoint إن كانت الأداة تصنع ملفات.',
+    hint: 'إن كانت الأداة تصنع ملفات فاطلب «أنشئ ملف PowerPoint» ثم نزّله، وإلا فانسخ خطة الشرائح إلى PowerPoint.',
+    next: ['قلّل النص في كل شريحة', 'أضف نشاطًا في المنتصف', 'اكتب ملاحظات أبسط'] },
+  { k: 'book3d', label: 'كتاب أو صفحة ثلاثية الأبعاد', unit: 'صفحات الكتاب',
+    c: [['4', '4 صفحات'], ['6', '6 صفحات'], ['8', '8 صفحات']],
+    desc: 'كتاب تتقلب صفحاته بحركة ثلاثية الأبعاد، ومجسم يدور بالإصبع.',
+    hint: 'اطلب «اعرض الصفحة»، وجرّب تقليب الصفحات وتدوير المجسم. إن لم يعمل التقليب فاكتب: «لا يعمل التقليب، أصلحه دون تغيير التصميم».',
+    next: ['أضف صفحتين', 'أوقف الحركة عند النقر', 'اجعل المجسم أوضح'] },
+  { k: 'story', label: 'قصة مصورة', unit: 'المشاهد',
+    c: [['6', '6 مشاهد'], ['8', '8 مشاهد'], ['10', '10 مشاهد']],
+    desc: 'قصة قصيرة بمشاهد وصور مقترحة وأسئلة فهم.',
+    hint: 'اقرأ القصة أولًا، ثم اطلب إن أردت: «اجعلها صفحة أقلّبها على الجوال» أو «ولّد صورة المشهد الأول».',
+    next: ['اجعلها أقصر', 'أضف رسومًا للتلوين', 'اجعل النهاية مضحكة'] },
+  { k: 'questions', label: 'أسئلة مراجعة مع الإجابات', unit: 'الأسئلة',
+    c: [['5', '5 أسئلة'], ['10', '10 أسئلة'], ['15', '15 سؤالًا']],
+    desc: 'أسئلة متدرجة من السهل إلى الأصعب، مع الإجابات والشرح.',
+    hint: 'راجع الإجابات مع الكتاب المدرسي، ويمكنك أن تطلب: «حوّلها إلى اختبار تفاعلي على الجوال».',
+    next: ['أسهل قليلًا', 'حوّلها إلى اختبار تفاعلي', 'أضف أسئلة تفكير'] },
+  { k: 'home', label: 'وسيلة تعليمية من البيت', unit: 'الأفكار',
+    c: [['1', 'فكرة واحدة'], ['2', 'فكرتان'], ['3', '3 أفكار']],
+    desc: 'أفكار وسائل من أدوات البيت، بخطوات صنعها وطريقة اللعب بها، دون شاشة.',
+    hint: 'اختر فكرة، واجمع الأدوات، واصنعها مع طفلك أو طلابك، ويمكنك أن تطلب «بطاقة جاهزة للطباعة».',
+    next: ['أعطني فكرة أرخص', 'بطاقة جاهزة للطباعة', 'نسخة لطفلين معًا'] },
+  { k: 'plan', label: 'خطة نشاط للصف (دون كود)', act: true, unit: 'المهام',
+    c: [['3', '3 مهام'], ['4', '4 مهام'], ['5', '5 مهام']],
+    desc: 'جدول مهام وخطوات تنفيذ في الصف، دون برمجة.',
+    hint: 'اطبع الجدول أو انسخه إلى ملف، وجهّز الوسائل قبل الحصة.',
+    next: ['أضف مستوى أسهل', 'اقترح وسيلة بصرية لكل مهمة', 'حوّلها إلى نشاط تفاعلي'] }
+];
+var CHECKS = [
+  { k: 'check_content', t: 'صحة المحتوى', d: 'المعلومات والإجابات صحيحة علميًا ولغويًا.' },
+  { k: 'check_goal', t: 'وضوح الهدف', d: 'الهدف محدد، والنشاط أو المنتج يخدمه فعلًا.' },
+  { k: 'check_interaction', t: 'وضوح التفاعل', d: 'يعرف المتعلم أو الطفل ماذا يفعل، وكل زر يعمل.' },
+  { k: 'check_feedback', t: 'التغذية الراجعة', d: 'فورية، وتشرح سبب الخطأ بلطف.' },
+  { k: 'check_access', t: 'سهولة الاستخدام على الجوال وإمكانية الوصول', d: 'أزرار كبيرة، ونص واضح، ولا يعتمد على الصوت وحده.' },
+  { k: 'check_privacy', t: 'الخصوصية وحقوق الصور', d: 'لا أسماء أو بيانات حقيقية، ولا صور أو وسائط غير مرخّصة.' }
+];
+var STEPS = ['s1', 's2', 's3'];
+var PANES = STEPS.concat(['library', 'builder', 'check', 'method']);
+
+/* ---------- الحالة والحفظ في المتصفح فقط (مفتاح خاص بالركن لا يتعارض مع مختبر الورشة) ---------- */
+var STORE_KEY = 'athar-corner-lab-v2';
+function defaults() {
+  return { role: '', subject: '', stage: '', skill: '', otherSkill: '', activity: 'اختيار من متعدد', count: '1', support: 'عادي', output: 'html',
+    checks: {}, tool: '', step: 's1', made: false };
+}
+var state = defaults();
+function keysOf(a) { return a.map(function (x) { return typeof x === 'string' ? x : x.k; }); }
+function loadState() {
+  var raw = null;
+  try { raw = window.localStorage.getItem(STORE_KEY); } catch (e) { return; }
+  if (!raw) return;
+  var s;
+  try { s = JSON.parse(raw); } catch (e) { return; }
+  if (!s || typeof s !== 'object') return;
+  function pickIn(key, list) { if (list.indexOf(s[key]) !== -1) state[key] = s[key]; }
+  pickIn('role', keysOf(ROLES));
+  pickIn('subject', SUBJECTS);
+  pickIn('stage', STAGES);
+  if (state.subject) pickIn('skill', SKILLS[state.subject].concat([OTHER_SKILL]));
+  if (typeof s.otherSkill === 'string') state.otherSkill = s.otherSkill.slice(0, 60);
+  pickIn('activity', ACTIVITIES);
+  pickIn('count', ['0', '1', '2']);
+  pickIn('support', keysOf(SUPPORTS));
+  pickIn('output', keysOf(OUTPUTS));
+  if (s.checks && typeof s.checks === 'object') CHECKS.forEach(function (c) { if (s.checks[c.k] === 'ok' || s.checks[c.k] === 'no') state.checks[c.k] = s.checks[c.k]; });
+  pickIn('step', STEPS);
+  pickIn('tool', keysOf(TOOLS));
+  state.made = s.made === true;
+}
+function saveState() { try { window.localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+/* ---------- نصوص مشتقة من الاختيارات ---------- */
+function labelOf(list, k) { for (var i = 0; i < list.length; i++) if (list[i].k === k) return list[i].label; return k; }
+function supportOf(k) { for (var i = 0; i < SUPPORTS.length; i++) if (SUPPORTS[i].k === k) return SUPPORTS[i]; return SUPPORTS[0]; }
+function outputOf(k) { for (var i = 0; i < OUTPUTS.length; i++) if (OUTPUTS[i].k === k) return OUTPUTS[i]; return OUTPUTS[0]; }
+function countOf() { return outputOf(state.output).c[Number(state.count)] || outputOf(state.output).c[1]; }
+function who() { return state.role || 'teacher'; }
+function revName() { return who() === 'parent' ? 'ولي الأمر' : who() === 'special' ? 'الأخصائي/الأخصائية' : 'المعلم/المعلمة'; }
+function skillText() {
+  if (state.skill === OTHER_SKILL) return state.otherSkill.trim() || '[المهارة أو الدرس]';
+  return state.skill || '[المهارة أو الدرس]';
+}
+function skillChosen() { return !!state.skill && (state.skill !== OTHER_SKILL || !!state.otherSkill.trim()); }
+function subjectText() { return state.subject ? (state.subject === 'أخرى' ? 'مادة أخرى' : state.subject) : '[المادة]'; }
+function stagePhrase() {
+  if (!state.stage) return '[المرحلة]';
+  return state.stage === 'رياض أطفال' ? 'مرحلة رياض الأطفال' : 'المرحلة ال' + (state.stage === 'ابتدائي' ? 'ابتدائية' : state.stage === 'متوسط' ? 'متوسطة' : 'ثانوية');
+}
+function learnersText() {
+  if (!state.stage) return 'متعلمو [المرحلة]';
+  return state.stage === 'رياض أطفال' ? 'أطفال مرحلة رياض الأطفال' : 'متعلمو ' + stagePhrase();
+}
+function audienceText(sup) {
+  if (who() === 'parent') return 'طفلي في ' + stagePhrase() + '، وسأستخدمه معه في البيت. أنا ولي أمر ولست متخصصًا، فاجعل كل شيء بسيطًا وواضحًا. نسمّي الطفل باسم مستعار، دون أي بيانات حقيقية. مستوى الدعم: ' + sup.label + '.';
+  if (who() === 'special') return learnersText() + ' من ذوي الاحتياجات الخاصة، بوصف عام دون أسماء أو تشخيص. مستوى الدعم مستقل عن العمر والصف: ' + sup.label + '.';
+  return learnersText() + '، دون أسماء أو بيانات حقيقية. مستوى الدعم: ' + sup.label + '.';
+}
+
+/* مواصفات كل مخرج: الدور والمهمة والقيود الخاصة وشكل المخرج */
+var WEB_SHORT = [
+  'ملف HTML واحد يضم CSS وJavaScript، دون مكتبات أو روابط خارجية، ويعمل على الجوال دون تمرير أفقي.',
+  'واجهة عربية من اليمين إلى اليسار، ونص لا يقل عن 20px، وأزرار كبيرة، وتغذية راجعة مكتوبة لا تعتمد على اللون أو الصوت وحدهما.'
+];
+function outputSpec(o, sk, act, cnt, n, rev) {
+  var parent = who() === 'parent', kid = parent ? 'طفلي' : 'المتعلم/المتعلمة';
+  var checkLine = '3 بنود يتحقق منها ' + rev + ' قبل الاستخدام.';
+  switch (o.k) {
+    case 'html': return {
+      role: 'مصمم تعليمي ومطوّر واجهات ويب متمرّس في الأنشطة العربية الميسّرة الوصول',
+      task: '1. صُغ هدفًا تعليميًا واحدًا قابلًا للقياس لمهارة «' + sk + '».\n2. صمّم نشاط «' + act + '» من ' + cnt + ' مرتبطة مباشرة بالهدف.\n3. اكتب تعليمات واضحة وإجابة صحيحة واحدة لكل مهمة، وتغذية راجعة فورية للصواب وللخطأ الشائع تشرح السبب.\n4. أتِح إعادة المحاولة، واعرض مؤشر تقدم ونتيجة ختامية وزر «ابدأ من جديد».',
+      limits: [ACT_RULE[act]].concat(WEB_SHORT),
+      out: 'الهدف في سطر، ثم الملف كاملًا في كتلة كود واحدة دون اختصار، ثم طريقة التشغيل في سطر، ثم ' + checkLine,
+      goal: 'أن يؤدي ' + kid + ' المهارة بسلوك قابل للملاحظة، مثل: إجابة صحيحة في ' + (n - 1) + ' من ' + n + ' مهام على الأقل.' };
+    case 'platform': return {
+      role: 'مطوّر تطبيقات تعليمية ومصمم تعليمي',
+      task: 'ابنِ منصة تعليمية صغيرة لمهارة «' + sk + '» بقائمة تنقل واضحة من أربعة أقسام:\n1. «تعلّم»: شرح مبسط في 4 بطاقات قصيرة، لكل بطاقة رسم SVG بسيط ومثال من الحياة.\n2. «تدرّب»: ' + cnt + ' من نوع «' + act + '» مع تغذية راجعة فورية.\n3. «اختبر نفسك»: 5 أسئلة ونتيجة في النهاية.\n4. «تقريري»: ملخص ما أُنجز، مع زر «ابدأ من جديد».',
+      limits: [ACT_RULE[act]].concat(WEB_SHORT, ['يُحفظ التقدم في المتصفح فقط (localStorage) دون إرسال أو تسجيل دخول.']),
+      out: 'المنصة كاملة في كتلة كود واحدة دون اختصار، ثم طريقة التشغيل في سطر، ثم 3 إضافات مقترحة، ثم ' + checkLine,
+      goal: 'أن يجيب ' + kid + ' عن 4 من 5 أسئلة في «اختبر نفسك» بعد التعلّم والتدريب.' };
+    case 'pptx': return {
+      role: 'معلم خبير ومصمم عروض تقديمية تعليمية',
+      task: '1. أعدّ عرضًا من ' + cnt + ' ' + (parent ? 'أشرح به' : 'لشرح') + ' «' + sk + '».\n2. لكل شريحة: عنوان قصير، و3 نقاط بحد أقصى بجمل قصيرة، ووصف صورة أو رسم مقترح، وملاحظات الإلقاء (ما أقوله في دقيقة).\n3. الترتيب: افتتاحية بسؤال مشوّق، ثم الأهداف، ثم الشرح على مراحل، ثم نشاط تفاعلي قصير في المنتصف، ثم تقويم ختامي بثلاثة أسئلة، ثم ' + (parent ? 'نشاط بسيط في البيت.' : 'واجب بسيط.'),
+      limits: ['الصور المقترحة رسوم أو صور مرخّصة أو مولّدة، دون نص داخلها، ودون صور أشخاص حقيقيين.'],
+      out: 'إن كنت تستطيع إنشاء ملفات فاصنع ملف PowerPoint (pptx) من اليمين إلى اليسار بخط كبير وألوان متناسقة؛ وإلا فاكتب الخطة في جدول: الشريحة | العنوان | النص | الصورة المقترحة | ملاحظات الإلقاء. ثم ' + checkLine,
+      goal: 'أن يجيب ' + kid + ' عن سؤالين من أسئلة التقويم الثلاثة على الأقل.' };
+    case 'book3d': return {
+      role: 'مطوّر ويب متخصص في التجارب التعليمية ثلاثية الأبعاد',
+      task: '1. «كتاب يتقلب»: كتاب من ' + cnt + ' تتقلب بحركة ثلاثية الأبعاد (CSS 3D transforms) بالنقر أو السحب أو الأسهم؛ في كل صفحة عنوان وفقرة قصيرة ورسم SVG يشرح فكرة من «' + sk + '»، والصفحة الأخيرة سؤالان للمراجعة.\n2. «مجسم يدور»: مجسم بسيط يمثل الموضوع باستخدام three.js، يدور بالإصبع أو الفأرة، وعليه 3 نقاط تُظهر معلومة عند النقر.\n3. زر لإيقاف الحركة.',
+      limits: ['ملف HTML واحد؛ المكتبة الخارجية الوحيدة المسموحة three.js من cdnjs، ولا روابط أخرى.', 'واجهة عربية من اليمين إلى اليسار بخط كبير، تعمل على الجوال واللوحي دون تمرير أفقي، وحركة هادئة تحترم prefers-reduced-motion.'],
+      out: 'الملف كاملًا في كتلة كود واحدة دون اختصار، ثم طريقة التشغيل في سطر، ثم ' + checkLine,
+      goal: 'أن يجيب ' + kid + ' عن سؤالي المراجعة إجابة صحيحة بعد تصفّح الكتاب.' };
+    case 'story': return {
+      role: 'كاتب قصص تعليمية للأطفال ومصمم تعليمي',
+      task: '1. اكتب قصة من ' + cnt + ' تعلّم «' + sk + '»، في كل مشهد جملتان أو ثلاث قصيرة، فيها مشكلة صغيرة وحل دون تخويف. ' + (parent ? 'البطل طفل باسم مستعار لطيف تختاره أنت، لا اسم حقيقي.' : 'الشخصيات وهمية من البيئة السعودية.') + '\n2. حدّد 4 مفردات مستهدفة مشكولة بمعنى بسيط.\n3. لكل مشهد: وصف صورة (شخصيات ثابتة المظهر عبر المشاهد، ولباس محتشم، ودون نص داخل الصورة)، وسؤال فهم باختيار من 3.\n4. في النهاية: 3 أسئلة ' + (parent ? 'أسألها لطفلي، ونشاط بسيط نعمله معًا في البيت.' : 'ختامية، ونشاط تطبيقي قصير.'),
+      limits: ['الشخصيات والأحداث وهمية بالكامل، ولا تشبه أشخاصًا حقيقيين.'],
+      out: 'العنوان، ثم المفردات، ثم المشاهد مرقّمة (النص | وصف الصورة | سؤال الفهم)، ثم الأسئلة الختامية مع الإجابات. وإن استطعت فاجعلها صفحة HTML واحدة تُقلَّب على الجوال.',
+      goal: 'أن يجيب ' + kid + ' عن سؤالين من الأسئلة الختامية الثلاثة على الأقل، ويستخدم مفردتين جديدتين.' };
+    case 'questions': return {
+      role: 'معلم خبير في بناء أسئلة التقويم والمراجعة',
+      task: '1. اكتب ' + cnt + ' مراجعة في «' + sk + '»: متنوعة (اختيار من متعدد، وصح وخطأ، وأكمل، وسؤال يُجاب بالكلمات)، ومتدرجة من السهل إلى الأصعب.\n2. بعد الأسئلة: مفتاح الإجابات مع شرح قصير بلغة بسيطة.\n3. نصيحة واحدة: كيف أساعد ' + (parent ? 'طفلي' : 'المتعلم') + ' إن أخطأ دون أن يتضايق.',
+      limits: ['لكل سؤال إجابة صحيحة واحدة واضحة، والمحتوى مطابق للمنهج ومناسب للمرحلة.'],
+      out: 'الأسئلة مرقّمة، ثم مفتاح الإجابات مع الشرح، ثم النصيحة. وفي سطر أخير اعرض تحويلها إلى اختبار تفاعلي على الجوال.',
+      goal: 'أن يجيب ' + kid + ' إجابة صحيحة عن ' + Math.round(n * 0.8) + ' من ' + n + ' أسئلة على الأقل بعد المراجعة.' };
+    case 'home': return {
+      role: 'معلم مبدع في صنع الوسائل التعليمية من خامات البيت',
+      task: '1. اقترح ' + cnt + ' لوسيلة تعليمية تُصنع في البيت لتعليم «' + sk + '».\n2. لكل فكرة: الاسم، والأدوات (من البيت، رخيصة وآمنة)، وخطوات الصنع (5 بحد أقصى)، وطريقة اللعب بها في 10 دقائق، وماذا يتعلم منها وكيف أعرف أنه فهم، وتنبيه سلامة إن وُجد.\n3. ثم اصنع بطاقة واحدة جاهزة للطباعة للفكرة الأسهل.',
+      limits: ['أدوات آمنة فقط: لا قطع صغيرة يمكن بلعها للأطفال الصغار، ولا أدوات حادة أو مواد كيميائية.'],
+      out: 'الأفكار مرقّمة بعناوين واضحة، ثم البطاقة الجاهزة للطباعة، ثم ' + checkLine,
+      goal: 'أن يتدرّب ' + kid + ' على المهارة بلعب ممتع، وأعرف بنهاية اللعب هل فهمها.' };
+    default: return {
+      role: 'مصمم تعليمي متمرّس في الأنشطة الصفية الميسّرة الوصول',
+      task: '1. صُغ هدفًا تعليميًا واحدًا قابلًا للقياس لمهارة «' + sk + '».\n2. صمّم نشاط «' + act + '» من ' + cnt + ' مرتبطة مباشرة بالهدف، بإجابة صحيحة واحدة لكل مهمة.\n3. اكتب تغذية راجعة للخطأ الشائع تشرح السبب، ووسيلة بصرية مقترحة لكل مهمة.\n4. اكتب خطوات التنفيذ وطريقة قياس تحقق الهدف.',
+      limits: [ACT_RULE[act]],
+      out: 'الهدف في سطر، ثم جدول: الرقم | المهمة | الإجابة الصحيحة | التغذية الراجعة للخطأ الشائع | الوسيلة البصرية، ثم خطوات التنفيذ، ثم ' + checkLine,
+      goal: 'أن يؤدي ' + kid + ' المهارة بسلوك قابل للملاحظة، مثل: إجابة صحيحة في ' + (n - 1) + ' من ' + n + ' مهام على الأقل.' };
+  }
+}
+
+/* البرومبت المنظم بالعناصر السبعة، مختصر ليبقى رابط ChatGPT/Claude/Copilot قصيرًا */
+function makePrompt() {
+  var o = outputOf(state.output), sk = skillText(), act = state.activity, cnt = countOf(), n = Number(cnt[0]);
+  var sup = supportOf(state.support), rev = revName(), w = who();
+  var spec = outputSpec(o, sk, act, cnt[1], n, rev);
+  var limits = [sup.rule].concat(spec.limits);
+  limits.push('لا تستخدم بيانات شخصية: لا أسماء حقيقية ولا صور ولا أصوات لطلاب أو أطفال، ولا تجمع أي بيانات ولا ترسلها.' + (w === 'parent' ? ' استخدم اسمًا مستعارًا للطفل.' : ''));
+  limits.push('لا تستخدم صورًا أو وسائط محمية الحقوق؛ استخدم رموزًا تعبيرية أو رسومات SVG بسيطة أو صورًا مرخّصة.');
+  limits.push(w === 'parent' ? 'ما تقدّمه مسودة أقرؤها وأجرّبها بنفسي قبل أن أعطيها لطفلي.' : 'ما تقدّمه مسودة يراجعها ' + rev + ' ويعتمدها قبل الاستخدام.');
+  if (w === 'special') limits.push('أي محتوى علاجي (نطق ولغة) أو بلغة الإشارة السعودية يراجعه أخصائي مؤهل قبل الاستخدام، ولا تدّعِ التشخيص.');
+  limits.push('إن نقصتك معلومة فافترض أبسط افتراض واذكره في سطر، ثم أكمل دون أن تتوقف للسؤال.');
+  var lang = state.subject === 'إنجليزي'
+    ? 'محتوى المهام بالإنجليزية بمستوى يناسب المرحلة، والتعليمات بالعربية الفصحى الواضحة.'
+    : 'عربية فصحى واضحة بجمل قصيرة، مع تشكيل الكلمات التي قد تُقرأ خطأً.';
+  if (w === 'parent') lang += ' واشرح لي أي خطوة تقنية بلغة بسيطة دون مصطلحات.';
+  var place = w === 'parent' ? ' أستخدمه مع طفلي في البيت.' : w === 'special' ? ' يُستخدم في جلسة تربية خاصة أو في الصف.' : ' يُستخدم في الصف.';
+  return [
+    'الدور:\nتصرّف ك' + spec.role + (w === 'special' ? '، مع خبرة في التربية الخاصة والفروق الفردية' : w === 'parent' ? '، وتخاطب ولي أمر غير متخصص' : '') + '.',
+    'المهمة:\n' + spec.task,
+    'السياق:\nالمادة: ' + subjectText() + '. المرحلة: ' + (state.stage || '[المرحلة]') + '. المهارة أو الدرس: ' + sk + '.' + place,
+    'الجمهور:\n' + audienceText(sup),
+    'الهدف:\n' + spec.goal,
+    'القيود:\n' + bullets(limits),
+    'الأسلوب:\n' + lang + '\nشكل المخرج: ' + spec.out
+  ].join('\n\n') + SIGN;
+}
+
+/* ---------- عناصر الاختيار بالنقر ---------- */
+function makePick(boxId, items, onPick) {
+  var box = $(boxId);
+  box.innerHTML = '';
+  items.forEach(function (it) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.v = typeof it === 'string' ? it : it.k;
+    b.textContent = typeof it === 'string' ? it : it.label;
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function () { onPick(b.dataset.v); render(); });
+    box.appendChild(b);
+  });
+}
+function syncPick(boxId, isOn) {
+  Array.prototype.forEach.call($(boxId).children, function (b) { b.setAttribute('aria-pressed', isOn(b.dataset.v) ? 'true' : 'false'); });
+}
+makePick('pRole', ROLES, function (v) { state.role = v; });
+makePick('pOutput', OUTPUTS, function (v) { state.output = v; });
+makePick('pSubject', SUBJECTS, function (v) { if (state.subject !== v) { state.subject = v; state.skill = ''; fillSkills(); } });
+makePick('pStage', STAGES, function (v) { state.stage = v; });
+makePick('pActivity', ACTIVITIES, function (v) { state.activity = v; });
+makePick('pSupport', SUPPORTS, function (v) { state.support = v; });
+/* خيارات العدد تتغير حسب المخرج (مهام، شرائح، صفحات، مشاهد، أسئلة، أفكار) */
+function fillCounts() {
+  var o = outputOf(state.output), box = $('pCount');
+  if (box.dataset.out === o.k) return;
+  box.dataset.out = o.k;
+  makePick('pCount', o.c.map(function (c, i) { return { k: String(i), label: c[1] }; }), function (v) { state.count = v; });
+  $('l-count').textContent = 'عدد ' + o.unit;
+}
+
+function fillSkills() {
+  var sel = $('skill');
+  sel.innerHTML = '';
+  function opt(v, t) { var o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); }
+  if (!state.subject) { opt('', 'اختر المادة أولًا'); sel.disabled = true; return; }
+  sel.disabled = false;
+  opt('', '— اختر المهارة أو الدرس —');
+  SKILLS[state.subject].forEach(function (s) { opt(s, s); });
+  opt(OTHER_SKILL, OTHER_SKILL + ' (اكتبها باختصار)');
+  sel.value = state.skill;
+}
+$('skill').addEventListener('change', function () { state.skill = this.value; render(); });
+$('otherSkill').addEventListener('input', function () { state.otherSkill = this.value.slice(0, 60); render(); });
+
+/* أزرار أدوات الذكاء الاصطناعي: كل زر ينسخ البرومبت أولًا ثم يفتح الأداة في تبويب جديد */
+function toolId(k) { return 'tool-' + (k === OTHER_TOOL ? 'other' : k); }
+TOOLS.forEach(function (t) {
+  var el = document.createElement(t.url ? 'a' : 'button');
+  el.id = toolId(t.k);
+  el.className = 'btn btn-ai';
+  if (t.url) { el.href = t.url; el.target = '_blank'; el.rel = 'noopener noreferrer'; el.textContent = t.k + ' ↗'; el.setAttribute('aria-label', 'افتح في ' + t.k + ' (تبويب جديد، ويُنسخ البرومبت)'); }
+  else { el.type = 'button'; el.textContent = t.k; el.setAttribute('aria-label', 'أداة أخرى: نسخ البرومبت للصقه في أي أداة'); }
+  el.addEventListener('click', function () {
+    var prompt = makePrompt();
+    if (t.url) el.href = t.q ? aiUrl(t.url, prompt) : t.url;
+    state.tool = t.k; state.made = true;
+    copyText(prompt, $('promptOutput'), $('builtStatus'), null, toolMsg(t, t.url ? el.href : ''));
+    render();
+  });
+  $('tools').appendChild(el);
+});
+
+/* بطاقة التحقق (اختيارية): زرّان لكل بند */
+CHECKS.forEach(function (c) {
+  var wrap = document.createElement('div'); wrap.className = 'chk';
+  var p = document.createElement('p'); p.id = 'ck-' + c.k; p.textContent = c.t;
+  var sm = document.createElement('small'); sm.className = 'muted'; sm.textContent = c.d; p.appendChild(sm);
+  var pair = document.createElement('div'); pair.className = 'pair'; pair.setAttribute('role', 'group'); pair.setAttribute('aria-labelledby', p.id);
+  [['ok', '✓ تحقق'], ['no', '✗ يحتاج تحسينًا']].forEach(function (o) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = o[0]; b.textContent = o[1];
+    b.dataset.k = c.k; b.dataset.v = o[0]; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function () {
+      state.checks[c.k] = state.checks[c.k] === o[0] ? undefined : o[0];
+      if (!state.checks[c.k]) delete state.checks[c.k];
+      render();
+    });
+    pair.appendChild(b);
+  });
+  wrap.append(p, pair);
+  $('checks').appendChild(wrap);
+});
+
+/* ---------- العرض ---------- */
+function render() {
+  var o = outputOf(state.output);
+  fillCounts();
+  syncPick('pRole', function (v) { return v === state.role; });
+  syncPick('pOutput', function (v) { return v === state.output; });
+  syncPick('pSubject', function (v) { return v === state.subject; });
+  syncPick('pStage', function (v) { return v === state.stage; });
+  syncPick('pActivity', function (v) { return v === state.activity; });
+  syncPick('pCount', function (v) { return v === state.count; });
+  syncPick('pSupport', function (v) { return v === state.support; });
+  if ($('skill').value !== state.skill) $('skill').value = state.skill;
+  $('otherWrap').hidden = state.skill !== OTHER_SKILL;
+  if ($('otherSkill').value !== state.otherSkill) $('otherSkill').value = state.otherSkill;
+  $('activityWrap').hidden = !o.act;
+  $('parentHelpS1').hidden = state.role !== 'parent';
+  $('outDesc').textContent = o.desc;
+  $('outHint').textContent = o.hint;
+  var ni = $('nextIdeas'); ni.innerHTML = '';
+  o.next.forEach(function (t) { var li = document.createElement('li'); li.textContent = '«' + t + '»'; ni.appendChild(li); });
+  Array.prototype.forEach.call(document.querySelectorAll('.pair button'), function (b) {
+    b.setAttribute('aria-pressed', state.checks[b.dataset.k] === b.dataset.v ? 'true' : 'false');
+  });
+
+  var prompt = makePrompt();
+  $('promptLive').textContent = prompt;
+  $('promptOutput').textContent = prompt;
+  TOOLS.forEach(function (t) {
+    var el = $(toolId(t.k));
+    if (t.url) el.href = t.q ? aiUrl(t.url, prompt) : t.url;
+    el.classList.toggle('picked', state.tool === t.k);
+  });
+
+  var missing = [];
+  if (!state.role) missing.push('من أنت');
+  if (!state.subject) missing.push('المادة');
+  if (!state.stage) missing.push('المرحلة');
+  if (!skillChosen()) missing.push('المهارة أو الدرس');
+  $('s1Status').textContent = missing.length ? 'بقي اختيار: ' + missing.join('، ') + '.' : '✓ اكتملت اختياراتك، والبرومبت جاهز.';
+
+  var chosen = [state.role ? labelOf(ROLES, state.role) : '[من أنت]', o.label, subjectText(), state.stage || '[المرحلة]', skillText()];
+  if (o.act) chosen.push(state.activity);
+  chosen.push(countOf()[1], supportOf(state.support).label);
+  var ul = $('chosenList'); ul.innerHTML = '';
+  chosen.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+
+  var answered = CHECKS.filter(function (c) { return state.checks[c.k]; }).length;
+  $('s3Status').textContent = 'حكمت على ' + answered + ' من ' + CHECKS.length + ' بنود (خطوة اختيارية).';
+
+  var done = { s1: !missing.length, s2: state.made, s3: answered === CHECKS.length };
+  STEPS.forEach(function (s) {
+    var b = $('nav-' + s);
+    b.classList.toggle('done', !!done[s]);
+    b.setAttribute('aria-label', b.textContent.replace(/^\d/, '').trim() + ' — الخطوة ' + (STEPS.indexOf(s) + 1) + ' من ' + STEPS.length + (done[s] ? '، مكتملة' : ''));
+  });
+  saveState();
+}
+
+/* ---------- التنقل بين الخطوات والمواد المساندة ---------- */
+function show(id, focus) {
+  PANES.forEach(function (p) { $(p).classList.toggle('active', p === id); });
+  STEPS.forEach(function (s) {
+    if (s === id) $('nav-' + s).setAttribute('aria-current', 'step'); else $('nav-' + s).removeAttribute('aria-current');
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.extras [data-go]'), function (b) { b.setAttribute('aria-pressed', b.dataset.go === id ? 'true' : 'false'); });
+  if (STEPS.indexOf(id) !== -1) { state.step = id; saveState(); }
+  if (focus) {
+    var top = $('flowTop').getBoundingClientRect().top + window.pageYOffset;
+    if (window.pageYOffset > top) window.scrollTo(0, top);
+    var h = $('h-' + id); if (h) h.focus({ preventScroll: true });
+  }
+}
+document.addEventListener('click', function (e) {
+  var t = e.target.closest ? e.target.closest('[data-go],[data-back]') : null;
+  if (!t) return;
+  if (t.dataset.libcat) setLibCat(t.dataset.libcat);
+  show(t.dataset.go || state.step, true);
+});
+
+/* ---------- الأزرار ---------- */
+$('copyBuilt').addEventListener('click', function () {
+  state.made = true; render();
+  copyText($('promptOutput').textContent, $('promptOutput'), $('builtStatus'), $('copyBuilt'), '✓ تم نسخ البرومبت. الصقه في أداة الذكاء الاصطناعي ثم أرسله.');
+});
+$('resetAll').addEventListener('click', function () {
+  if (!window.confirm('مسح كل اختياراتك والبدء من جديد؟')) return;
+  state = defaults();
+  try { window.localStorage.removeItem(STORE_KEY); } catch (e) {}
+  fillSkills(); render(); show('s1', true);
+  $('builtStatus').textContent = '';
+});
+
+loadState();
+fillSkills();
+render();
+show(state.step, false);
+
+</script>
+</body>
+</html>
