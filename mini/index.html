@@ -366,7 +366,7 @@ footer b{color:var(--p2);white-space:nowrap}
           <p class="instr"><span class="n">؟</span><span>استمعي إلى الكلمة، ثم اختاري الصورة التي سمعتِها.</span></p>
           <div class="player">
             <button class="play" id="play1" type="button" aria-label="استمعي إلى الكلمة"><svg class="i" aria-hidden="true"><use href="#ic-play"/></svg></button>
-            <div class="txt"><b>اضغطي لتسمعي الكلمة</b><span class="chip-media"><svg class="i" style="width:15px;height:15px" aria-hidden="true"><use href="#ic-sound"/></svg>صوت آلي توضيحي – يُستبدل بتسجيل حقيقي</span><span class="vstat" data-voicestat aria-live="polite"></span></div>
+            <div class="txt"><b>اضغطي لتسمعي الكلمة</b><span class="chip-media"><svg class="i" style="width:15px;height:15px" aria-hidden="true"><use href="#ic-sound"/></svg>صوت مولَّد آليًا – يُستبدل بتسجيل حقيقي – يُستبدل بتسجيل حقيقي</span><span class="vstat" data-voicestat aria-live="polite"></span></div>
             <button class="soft" id="slow1" type="button" aria-label="استمعي إلى الكلمة ببطء">ببطء</button>
           </div>
           <p class="tip">لا تسمعين شيئًا؟ ارفعي صوت الجهاز، وأوقفي الوضع الصامت في الآيفون، ثم اضغطي مرة أخرى.</p>
@@ -446,7 +446,7 @@ footer b{color:var(--p2);white-space:nowrap}
         <div class="tx"><b>رحلة صوت الكاف</b><span>تدريب منزلي تجريبي: ٨ محطات من تهيئة الصوت إلى المحادثة، مع دليل الأسرة ولوحة الأخصائية. في الركن تُفتح بوضع الزائرة دون تسجيل دخول.</span></div>
         <a href="kaf/?visitor=1"><svg class="i" aria-hidden="true"><use href="#ic-play"/></svg>ابدئي الرحلة</a>
       </div>
-      <p class="chip-media" style="margin:0 0 4px"><svg class="i" style="width:15px;height:15px" aria-hidden="true"><use href="#ic-sound"/></svg>صوت آلي توضيحي – يُستبدل بتسجيل حقيقي</p>
+      <p class="chip-media" style="margin:0 0 4px"><svg class="i" style="width:15px;height:15px" aria-hidden="true"><use href="#ic-sound"/></svg>صوت مولَّد آليًا – يُستبدل بتسجيل حقيقي – يُستبدل بتسجيل حقيقي</p>
       <span class="vstat" data-voicestat style="margin:0 0 10px"></span>
       <p class="warn" data-novoice hidden>لا يتوفر صوت عربي آلي في هذا الجهاز أو المتصفح، فلن يُسمع الصوت الآلي. تنطق المعلمة أو الأخصائية المقطع أو الكلمة بصوتها.</p>
 
@@ -578,12 +578,15 @@ footer b{color:var(--p2);white-space:nowrap}
     try { if (currentAudio) currentAudio.pause(); } catch (e) {}
     try { if (synth) synth.cancel(); } catch (e) {}
   }
+  /* تسجيلات مولَّدة آليًا (صوت Naayf العربي من ويندوز) تعمل على كل جهاز، حتى دون صوت عربي في الجوال؛ تُستبدل بتسجيل الأخصائية بعد اعتماده */
+  var AUDIO_MAP = {"مَاء":"audio/m01.mp3","قِطَّة":"audio/m02.mp3","بَيْت":"audio/m03.mp3","أَنْتِ عَطْشَانَةٌ فِي الصَّفِّ. مَاذَا تَقُولِينَ لِلْمُعَلِّمَةِ؟":"audio/m04.mp3","رَأَيْتِ قِطَّةً صَغِيرَةً فِي سَاحَةِ الْمَدْرَسَةِ. مَاذَا تَقُولِينَ لِصَدِيقَتِكِ؟":"audio/m05.mp3","سَأَلَتْكِ صَدِيقَتُكِ: أَيْنَ تَسْكُنِينَ؟ مَاذَا تَقُولِينَ؟":"audio/m06.mp3","كَافْ":"audio/m07.mp3","كَ":"audio/m08.mp3","كُ":"audio/m09.mp3","كِ":"audio/m10.mp3","كَا":"audio/m11.mp3","كُو":"audio/m12.mp3","كِي":"audio/m13.mp3","أَكْ":"audio/m14.mp3","أُكْ":"audio/m15.mp3","إِكْ":"audio/m16.mp3","كَعْكَةٌ":"audio/m17.mp3","كَعْكَةٌ كَبِيرَةٌ":"audio/m18.mp3","تَفْتَحُ كَوْثَرُ الْكِتَابَ، وَتَرَى كَعْكَةً كَبِيرَةً.":"audio/m19.mp3"};
   function speak(text, opts) {
     opts = opts || {};
+    if (!opts.src && AUDIO_MAP[text]) opts.src = AUDIO_MAP[text];
     var btn = opts.btn, done = function () { if (btn) btn.classList.remove("speaking"); };
     if (opts.src) {
       stopSound();
-      try { currentAudio = new Audio(opts.src); currentAudio.play().catch(function () { speak(text, { rate: opts.rate, btn: btn }); }); } catch (e) {}
+      try { currentAudio = new Audio(opts.src); if (opts.rate && opts.rate < 0.7) currentAudio.playbackRate = 0.75; currentAudio.play().catch(function () { speak(text, { rate: opts.rate, btn: btn }); }); } catch (e) {}
       return;
     }
     if (!synth) { showNoVoice(); return; }
