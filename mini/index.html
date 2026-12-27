@@ -25,7 +25,12 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 /* ===== الترويسة ===== */
 .hero{background:linear-gradient(125deg,#7030A0 0%,#4B3F9E 55%,#1F6E8C 100%);color:#fff;padding:18px 16px 64px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;inset:auto -80px -120px auto;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(190,136,254,.35),transparent 70%);pointer-events:none}
-.hero-in{max-width:1040px;margin:0 auto;position:relative;z-index:1}
+.hero-in{max-width:1040px;margin:0 auto;position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .9fr;gap:22px;align-items:end}
+.hero-text{min-width:0}
+.cover{background:#fff;display:flex;align-items:flex-end;justify-content:center;padding:14px 14px 0;border-start-start-radius:90px;border-start-end-radius:24px;min-width:0;overflow:hidden;align-self:end}
+.cover img{display:block;width:100%;max-width:460px;height:auto;align-self:flex-end}
+.brand img{width:64px!important;height:64px!important;border-radius:18px!important}
+@media (max-width:860px){.hero-in{grid-template-columns:1fr}.cover{border-radius:50px 50px 0 0;max-width:300px;margin:0 auto;width:100%;padding-top:10px}}
 .brand{display:flex;align-items:center;gap:12px}
 .brand img{width:54px;height:54px;border-radius:14px;background:#fff;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
 .brand h1{font-family:var(--head);font-weight:800;font-size:clamp(26px,5vw,38px);margin:0;line-height:1.25}
@@ -94,6 +99,9 @@ main{max-width:1040px;margin:-44px auto 0;padding:0 16px 24px;position:relative;
 .steps li.on .ic{background:#fff;color:var(--p)}
 .steps li.done{border-color:var(--ok);background:var(--okbg);color:var(--okt)}
 .steps li.done .ic{background:var(--ok);color:#fff}
+.steps li{cursor:pointer;min-height:44px}.steps li:hover:not(.on){border-color:var(--p);transform:translateY(-2px)}.steps li:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.steps-tip{margin:0 0 6px;font-size:14px;color:var(--muted)}
+.back{font-family:var(--head);font-weight:700;font-size:16px;min-height:50px;padding:4px 18px;border-radius:999px;border:1px solid var(--edge2);background:#fff;color:var(--p2);display:inline-flex;align-items:center;gap:6px}.back:hover{background:var(--lav)}
 .card{background:#fff;border:1px solid var(--edge);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
 .card.enter{animation:enter .35s ease-out}
 @keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -151,7 +159,15 @@ main{max-width:1040px;margin:-44px auto 0;padding:0 16px 24px;position:relative;
 .visemes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}
 .visemes li{background:#fff;border:1px solid var(--edge);border-radius:12px;padding:4px;text-align:center;font-size:12.5px;line-height:1.5;color:var(--muted);transition:all .25s}
 .visemes li svg{width:100%;height:auto;display:block}
+.vis-word{margin:8px 0 4px;font-family:var(--head);font-weight:700;font-size:13.5px;color:var(--teal)}
+.vis-word:first-child{margin-top:0}
+.visemes.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.szbox{display:flex;align-items:flex-end;justify-content:center;aspect-ratio:1;border-radius:12px;background:#FDF6E3;overflow:hidden}
+.choice .szbox img{object-fit:contain;background:none;border-radius:10px;aspect-ratio:auto}
+.szbox.big img{width:96%}
+.szbox.small img{width:46%;margin-bottom:14%}
 .visemes li.now{border-color:var(--p);background:var(--lav);color:var(--p2);transform:translateY(-3px)}
+.lipex{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.exb{min-height:44px;border:1px solid var(--edge2);border-radius:999px;background:#fff;padding:4px 18px;font-family:var(--head);font-weight:700;font-size:15px;color:var(--p2)}.exb[aria-pressed="true"]{background:var(--p);border-color:var(--p);color:#fff}
 .group-chip{display:inline-flex;margin-top:8px;background:var(--lav);color:var(--p2);border-radius:999px;padding:0 12px;font-size:13.5px;font-weight:700}
 
 /* الاختيارات */
@@ -292,17 +308,18 @@ footer b{color:var(--p2);white-space:nowrap}
 
 <header class="hero">
   <div class="hero-in">
+  <div class="hero-text">
     <div class="brand">
       <img src="img/athar-mark.png" alt="شعار أثر تواصل">
       <div>
         <h1>أثر تواصل</h1>
-        <p>منصة تأهيلية للطالبات الصمّ وضعيفات السمع · نسخة مصغّرة للعرض</p>
+        <p>منصة تأهيلية لاضطرابات النطق واللغة</p>
       </div>
     </div>
     <span class="badge">نموذج توضيحي أولي – لا يمثل المنظومة المتكاملة</span>
     <section class="goal" aria-labelledby="goal-t">
-      <h2 id="goal-t"><svg class="i" aria-hidden="true"><use href="#ic-understand"/></svg>هدف الركن</h2>
-      <p>«أثر تواصل» مبادرة تعليمية وتأهيلية تستجيب لاحتياجات تواصلية لدى الطالبات الصم وضعيفات السمع، والطالبات ذوات الإعاقة الفكرية اللاتي لديهن اضطرابات في النطق واللغة والتواصل.</p>
+      <h2 id="goal-t"><svg class="i" aria-hidden="true"><use href="#ic-understand"/></svg>عن أثر تواصل</h2>
+      <p>تدريب تفاعلي على النطق واللغة والتواصل، بالصوت والصورة والإشارة.</p>
       <p class="motto">«أرى الكلمة… أفهمها… أتواصل بها»</p>
       <p class="try">جرّبي هنا: <b>٣ مهام قصيرة</b> في أثر تواصل، ثم «حروف تحكي» و«رحلة صوت الكاف». ارفعي صوت الجهاز لتسمعي الكلمات.</p>
     </section>
@@ -315,6 +332,8 @@ footer b{color:var(--p2);white-space:nowrap}
       <li class="arr" aria-hidden="true">+</li>
       <li><svg class="i" aria-hidden="true"><use href="#ic-book"/></svg>حروف تحكي</li>
     </ul>
+  </div>
+  <div class="cover"><img src="img/welcome.webp" width="760" height="568" alt="رسم لأخصائية نطق تبتسم وتشير إلى فمها وتحمل بطاقة تفاحة، وأمامها مرآة وأدوات الجلسة"></div>
   </div>
 </header>
 
@@ -353,7 +372,8 @@ footer b{color:var(--p2);white-space:nowrap}
       <button class="cta" id="start" type="button"><svg class="i" aria-hidden="true"><use href="#ic-play"/></svg><span id="startTxt">ابدئي التدريب: ٣ مهام قصيرة</span></button>
 
       <div class="act" id="act" hidden>
-        <ol class="steps" id="steps" aria-label="مراحل التدريب">
+        <p class="steps-tip">اضغطي على أي مرحلة للانتقال إليها.</p>
+        <ol class="steps" id="steps" aria-label="مراحل التدريب – اضغطي على أي مرحلة للانتقال إليها">
           <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#ic-ear"/></svg></span>أستمع وأختار</li>
           <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#ic-lips"/></svg></span>أقرأ الشفاه</li>
           <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#ic-talk"/></svg></span>أفهم وأتواصل</li>
@@ -381,14 +401,15 @@ footer b{color:var(--p2);white-space:nowrap}
         <section class="card" id="s2" aria-labelledby="h2" hidden>
           <h3 id="h2" tabindex="-1"><span class="ic"><svg class="i" aria-hidden="true"><use href="#ic-lips"/></svg></span>٢. أقرأ الشفاه وأختار</h3>
           <p class="instr"><span class="n">؟</span><span>شاهدي حركة الفم دون صوت، ثم اختاري الصورة المناسبة.</span></p>
+          <div class="lipex" id="lipex" role="group" aria-label="تمارين قراءة الشفاه"><button type="button" class="exb" data-ex="0" aria-pressed="true">التمرين ١</button><button type="button" class="exb" data-ex="1" aria-pressed="false">التمرين ٢</button></div>
           <div class="lip">
             <div>
               <div class="frame" id="frame"></div>
               <div class="row" style="justify-content:flex-start;margin-top:8px"><button class="soft" id="watch" type="button"><svg class="i" style="width:18px;height:18px;fill:currentColor;stroke:none" aria-hidden="true"><use href="#ic-play"/></svg>شاهدي حركة الفم</button></div>
             </div>
             <div>
-              <p class="vis-title">أشكال الفم في الكلمة بالترتيب</p>
-              <ol class="visemes" id="vis" aria-label="أشكال الفم في الكلمة"></ol>
+              <p class="vis-title" id="visT">أشكال الفم في الكلمة بالترتيب</p>
+              <div id="vis"></div>
               <span class="group-chip" id="grp"></span>
               <p class="note">رسم توضيحي لشكل الفم، وليس بديلًا عن المقطع الحقيقي.</p>
             </div>
@@ -396,7 +417,7 @@ footer b{color:var(--p2);white-space:nowrap}
           <div class="helpbox" id="hb2" hidden></div>
           <div class="choices" id="c2" role="group" aria-label="اختاري الصورة المناسبة لحركة الفم"></div>
           <p class="msg" id="m2" role="status" aria-live="polite"></p>
-          <div class="row"><button class="help" id="help2" type="button" hidden><svg class="i" aria-hidden="true"><use href="#ic-help"/></svg>ساعديني</button><button class="soft" id="orig2" type="button" hidden><svg class="i" style="width:18px;height:18px" aria-hidden="true"><use href="#ic-sound"/></svg>شاهدي المقطع بصوته الأصلي</button><button class="go" id="next2" type="button" disabled>التالي: أفهم وأتواصل ←</button></div>
+          <div class="row"><button class="back" type="button" data-back="1">→ السابق</button><button class="help" id="help2" type="button" hidden><svg class="i" aria-hidden="true"><use href="#ic-help"/></svg>ساعديني</button><button class="soft" id="orig2" type="button" hidden><svg class="i" style="width:18px;height:18px" aria-hidden="true"><use href="#ic-sound"/></svg>شاهدي المقطع بصوته الأصلي</button><button class="soft" id="ex2next" type="button" hidden>جرّبي التمرين الآخر</button><button class="go" id="next2" type="button" disabled>التالي: أفهم وأتواصل ←</button></div>
         </section>
 
         <!-- ٣. أفهم وأتواصل -->
@@ -407,7 +428,7 @@ footer b{color:var(--p2);white-space:nowrap}
           <div class="helpbox" id="hb3" hidden></div>
           <div class="choices sents" id="c3" role="group" aria-label="اختاري الجملة المناسبة"></div>
           <p class="msg" id="m3" role="status" aria-live="polite"></p>
-          <div class="row"><button class="help" id="help3" type="button" hidden><svg class="i" aria-hidden="true"><use href="#ic-help"/></svg>ساعديني</button><button class="go" id="next3" type="button" disabled>تقرير الأخصائية ←</button></div>
+          <div class="row"><button class="back" type="button" data-back="2">→ السابق</button><button class="help" id="help3" type="button" hidden><svg class="i" aria-hidden="true"><use href="#ic-help"/></svg>ساعديني</button><button class="go" id="next3" type="button" disabled>تقرير الأخصائية ←</button></div>
         </section>
 
         <!-- ٤. التقرير -->
@@ -422,7 +443,7 @@ footer b{color:var(--p2);white-space:nowrap}
           </table>
           <p class="note">هكذا ترى الأخصائية نوع المساعدة التي احتاجتها الطالبة في كل مهارة، لتقرر الخطوة التالية.</p>
           <p class="private"><svg class="i" aria-hidden="true"><use href="#ic-lock"/></svg>نموذج توضيحي: لا تُحفظ أي بيانات.</p>
-          <div class="row"><button class="go" id="again" type="button">جولة جديدة</button><button class="go alt" id="goHarouf" type="button">جرّبي «حروف تحكي»</button></div>
+          <div class="row"><button class="back" type="button" data-back="3">→ السابق</button><button class="go" id="again" type="button">جولة جديدة</button><button class="go alt" id="goHarouf" type="button">جرّبي «حروف تحكي»</button></div>
         </section>
         <p class="legend"><span>المساعدة بعد المحاولة فقط</span><span><b>★★★</b> دون مساعدة</span><span><b>★★</b> تلميح</span><span><b>★</b> نموذج</span></p>
       </div>
@@ -443,7 +464,7 @@ footer b{color:var(--p2);white-space:nowrap}
       </ol>
       <div class="kafentry">
         <div class="kk" aria-hidden="true">ك</div>
-        <div class="tx"><b>رحلة صوت الكاف</b><span>تدريب منزلي تجريبي: ٨ محطات من تهيئة الصوت إلى المحادثة، مع دليل الأسرة ولوحة الأخصائية. في الركن تُفتح بوضع الزائرة دون تسجيل دخول.</span></div>
+        <div class="tx"><b>رحلة صوت الكاف</b><span>تدريب منزلي تجريبي: ٨ محطات من تهيئة الصوت إلى المحادثة، مع دليل الأسرة ولوحة الأخصائية.</span></div>
         <a href="kaf/?visitor=1"><svg class="i" aria-hidden="true"><use href="#ic-play"/></svg>ابدئي الرحلة</a>
       </div>
       <p class="chip-media" style="margin:0 0 4px"><svg class="i" style="width:15px;height:15px" aria-hidden="true"><use href="#ic-sound"/></svg><span class="voice-label">صوت مولَّد بالذكاء الاصطناعي</span></p>
@@ -525,12 +546,31 @@ footer b{color:var(--p2);white-space:nowrap}
              answer: "اُنْظُرِي، هَذِهِ قِطَّةٌ صَغِيرَةٌ!", distractors: ["أُرِيدُ أَنْ أَشْرَبَ.", "أَيْنَ كِتَابِي؟"] } },
     { id: "house", word: "بَيْت", img: "img/vocab-house.jpg", alt: "بيت", cat: "المكان",
       group: "أصوات الشفتين", audio: null,
-      /* مقطع مولَّد بـ HeyGen لكلمة «بيت» – مثال توضيحي فقط، والمقطع الحقيقي قيد التسجيل */
-      lipVideo: "video/house-heygen.mp4", lipVideoAI: true, lipHasAudio: true, lipCues: [0.47, 0.66, 1.0],
+      /* مقطع «بيت كبير» مولَّد بـ HeyGen (Gigi، بطيء) – اعتمدته الأخصائية مثالًا توضيحيًا، والمقطع الحقيقي قيد التسجيل */
+      lipVideo: "video/house-big-heygen.mp4", lipVideoAI: true, lipTool: "HeyGen", lipHasAudio: true, lipCues: [0.17, 0.45, 0.8, 1.85, 2.02, 2.2, 2.4], lipEnd: 3.3, lipSilentRate: 0.8,
+      lipPhrase: "بَيْتٌ كَبِيرٌ",
+      /* اختيارات قراءة الشفاه: بيت كبير (الصحيحة) – بيت صغير (شبيهة في الشفاه) – قطة صغيرة */
+      lipAnswer: "big-house",
+      lipChoices: [{ id: "big-house", img: "img/vocab-house.jpg", size: "big" }, { id: "small-house", img: "img/vocab-house.jpg", size: "small" }, { id: "small-cat", img: "img/vocab-cat.jpg", size: "small" }],
+      lipWords: [
+        { name: "الكلمة الأولى", group: "أصوات الشفتين", visemes: [["closed", "الشفتان تنطبقان"], ["spread", "الشفتان ممدودتان"], ["tongue", "طرف اللسان خلف الأسنان"]] },
+        { name: "الكلمة الثانية", group: "أصوات شبه مخفية", visemes: [["hidden", "من أقصى اللسان – شبه مخفي"], ["closed", "الشفتان تنطبقان"], ["spread", "الشفتان ممدودتان"], ["tongue", "طرف اللسان يرتفع ويهتز"]] }
+      ],
       visemes: [["closed", "الشفتان تنطبقان"], ["spread", "الشفتان ممدودتان"], ["tongue", "طرف اللسان خلف الأسنان"]],
       sit: { img: "img/vocab-house.jpg", prompt: "سَأَلَتْكِ صَدِيقَتُكِ: أَيْنَ تَسْكُنِينَ؟ مَاذَا تَقُولِينَ؟",
              answer: "أَسْكُنُ فِي بَيْتٍ جَمِيلٍ.", distractors: ["أُرِيدُ مَاءً، مِنْ فَضْلِكِ.", "هَذِهِ قِطَّةٌ صَغِيرَةٌ."] } }
   ];
+  /* تمرين قراءة الشفاه الثاني (مستقل): «بطة بيضاء» – مقطع مولَّد بـ ChatGPT ولّدته الأخصائية، والمقطع الحقيقي قيد التسجيل.
+     الاختيارات: بطة بيضاء (الصحيحة) – بطة صفراء (الكلمة الأولى نفسها) – قطة (شبيهة في الشفاه). صور البطة رسم توضيحي مولَّد. */
+  var DUCK = { id: "duck", word: "بَطَّة بَيْضَاء", group: "أصوات الشفتين", audio: null,
+    lipVideo: "video/duck-white-chatgpt.mp4", lipVideoAI: true, lipTool: "ChatGPT", lipHasAudio: true,
+    lipCues: [0.58, 0.85, 1.2, 2.72, 2.9, 3.1, 3.3], lipEnd: 3.6, lipSilentRate: 0.8,
+    lipPhrase: "بَطَّةٌ بَيْضَاءُ", lipAnswer: "white-duck",
+    lipChoices: [{ id: "white-duck", img: "img/duck-white.svg", size: "big" }, { id: "yellow-duck", img: "img/duck-yellow.svg", size: "big" }, { id: "cat", img: "img/vocab-cat.jpg", size: "big" }],
+    lipWords: [
+      { name: "الكلمة الأولى", group: "أصوات الشفتين", visemes: [["closed", "الشفتان تنطبقان"], ["tongue", "طرف اللسان خلف الأسنان (مفخّم)"], ["half", "فم نصف مفتوح"]] },
+      { name: "الكلمة الثانية", group: "أصوات الشفتين", visemes: [["closed", "الشفتان تنطبقان"], ["spread", "الشفتان ممدودتان"], ["tongue", "طرف اللسان خلف الأسنان (مفخّم)"], ["open", "فم مفتوح واسع"]] }
+    ] };
   var AR = "٠١٢٣٤٥٦٧٨٩";
   function ar(n) { return String(n).replace(/\d/g, function (d) { return AR[d]; }); }
   function $(id) { return document.getElementById(id); }
@@ -727,9 +767,11 @@ footer b{color:var(--p2);white-space:nowrap}
 
   function target(n) { return n === 1 ? round.t1 : n === 2 ? round.t2 : round.t3; }
   function stepTo(n) {
+    clearTimeout(lipTimer); stopLipVideo(); stopSound();
     for (var i = 1; i <= 4; i++) $("s" + i).hidden = i !== n;
     each($("steps").children, function (li, k) {
-      li.className = k + 1 < n ? "done" : k + 1 === n ? "on" : "";
+      var c = $("c" + (k + 1));
+      li.className = k + 1 === n ? "on" : (c && c.dataset.done === "1") ? "done" : "";
       if (k + 1 === n) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
     });
     each(document.querySelectorAll(".skills li[data-skill]"), function (li) {
@@ -752,6 +794,14 @@ footer b{color:var(--p2);white-space:nowrap}
   function buildPictures(n) {
     var box = $("c" + n), t = target(n);
     box.innerHTML = ""; box.dataset.done = "";
+    if (n === 2 && t.lipChoices) {
+      shuffle(t.lipChoices).forEach(function (c, i) {
+        var b = makeChoice('<span class="num" aria-hidden="true">' + ar(i + 1) + '</span><span class="szbox ' + c.size + '"><img src="' + c.img + '" alt=""></span>', c.id === t.lipAnswer, function (x) { pick(n, x); });
+        b.setAttribute("aria-label", "الصورة " + ar(i + 1));
+        box.appendChild(b);
+      });
+      return;
+    }
     shuffle(WORDS).forEach(function (w, i) {
       var b = makeChoice('<span class="num" aria-hidden="true">' + ar(i + 1) + '</span><img src="' + w.img + '" alt="">', w.id === t.id, function (x) { pick(n, x); });
       b.setAttribute("aria-label", "الصورة " + ar(i + 1));
@@ -788,6 +838,7 @@ footer b{color:var(--p2);white-space:nowrap}
       $("help" + n).hidden = true;
       /* بعد الإجابة الصحيحة: تسمع الطالبة صوت المقطع الأصلي (لا يؤثر في النجوم) */
       if (n === 2 && round.t2.lipHasAudio) $("orig2").hidden = false;
+      if (n === 2) { $("ex2next").hidden = false; round.lipDone[LIP_EX.indexOf(round.t2)] = { word: round.t2.word, wrong: log.wrong, help: log.help }; }
       $("next" + n).disabled = false;
       $("next" + n).focus({ preventScroll: true });
     } else {
@@ -807,7 +858,7 @@ footer b{color:var(--p2);white-space:nowrap}
       if (n === 3) hb.innerHTML = '<span class="lvl">مساعدة ١ – تلميح:</span><span>الكلمة المهمّة في الموقف:</span><span class="big" style="font-size:30px">' + w.word + "</span>";
       m.textContent = "جرّبي مرة أخرى."; m.className = "msg";
     } else {
-      hb.innerHTML = '<span class="lvl">مساعدة ٢ – نموذج:</span><span>الإجابة مضيئة الآن. اختاريها، ثم نتدرّب عليها مرة أخرى.</span>' + (n === 2 ? '<span class="big">' + w.word + "</span>" : "");
+      hb.innerHTML = '<span class="lvl">مساعدة ٢ – نموذج:</span><span>الإجابة مضيئة الآن. اختاريها، ثم نتدرّب عليها مرة أخرى.</span>' + (n === 2 ? '<span class="big">' + (w.lipPhrase || w.word) + "</span>" : "");
       highlight(box);
       $("help" + n).hidden = true;
       m.textContent = ""; m.className = "msg";
@@ -821,7 +872,7 @@ footer b{color:var(--p2);white-space:nowrap}
     if (w.lipVideo) {
       if (!f.querySelector("video")) {
         f.innerHTML = '<video src="' + w.lipVideo + '" muted playsinline preload="auto" aria-label="مقطع قراءة الشفاه لكلمة مخفية"></video>' +
-          (w.lipVideoAI ? '<div class="tag"><span class="rec">مقطع توضيحي مولَّد بالذكاء الاصطناعي (HeyGen)</span><span>المقطع الحقيقي قيد التسجيل</span></div>' : "") +
+          (w.lipVideoAI ? '<div class="tag"><span class="rec">مقطع توضيحي مولَّد بالذكاء الاصطناعي (' + (w.lipTool || "HeyGen") + ')</span><span>المقطع الحقيقي قيد التسجيل</span></div>' : "") +
           '<span class="mute" id="muteTag"></span>';
       }
       $("muteTag").textContent = withSound ? "مع الصوت الأصلي للمقطع" : "دون صوت";
@@ -843,11 +894,11 @@ footer b{color:var(--p2);white-space:nowrap}
   function playLips(withSound) {
     var w = round.t2;
     if (w.lipVideo) {
-      var v = $("frame").querySelector("video"), lis2 = $("vis").children;
+      var v = $("frame").querySelector("video"), lis2 = $("vis").querySelectorAll("li");
       $("muteTag").textContent = withSound ? "مع الصوت الأصلي للمقطع" : "دون صوت";
       if (v) {
         /* دون صوت: يُعرض أبطأ لتتضح حركة الشفتين. مع الصوت: بالسرعة الطبيعية ليتطابق الصوت مع الشفتين */
-        var rate = (withSound && w.lipHasAudio) ? 1 : 0.6;
+        var rate = (withSound && w.lipHasAudio) ? 1 : (w.lipSilentRate || 0.6);
         stopSound();
         v.muted = !(withSound && w.lipHasAudio);
         v.volume = 1;
@@ -860,13 +911,13 @@ footer b{color:var(--p2);white-space:nowrap}
         (w.lipCues || []).forEach(function (t, k) {
           setTimeout(function () { each(lis2, function (li, j) { li.classList.toggle("now", j === k); }); }, t * 1000 / rate);
         });
-        lipTimer = setTimeout(function () { each(lis2, function (li) { li.classList.remove("now"); }); }, 2100 / rate);
-        if (withSound && !w.lipHasAudio) setTimeout(function () { speak(w.word, { src: w.audio, rate: 0.6 }); }, 2100 / rate);
+        lipTimer = setTimeout(function () { each(lis2, function (li) { li.classList.remove("now"); }); }, (w.lipEnd ? w.lipEnd * 1000 : 2100) / rate);
+        if (withSound && !w.lipHasAudio) setTimeout(function () { speak(w.word, { src: w.audio, rate: 0.6 }); }, (w.lipEnd ? w.lipEnd * 1000 : 2100) / rate);
       }
       return;
     }
     clearTimeout(lipTimer);
-    var lis = $("vis").children, seq = w.visemes, i = 0;
+    var lis = $("vis").querySelectorAll("li"), seq = w.visemes, i = 0;
     if (withSound) speak(w.word, { src: w.audio, rate: 0.6 });
     (function next() {
       each(lis, function (li, k) { li.classList.toggle("now", k === i); });
@@ -878,8 +929,9 @@ footer b{color:var(--p2);white-space:nowrap}
   function startRound() {
     /* قراءة الشفاه دائمًا على «بيت» لأن له مقطعًا توضيحيًا؛ الاستماع والتواصل على الكلمتين الأخريين */
     var lipW = WORDS.filter(function (w) { return w.lipVideo; })[0] || WORDS[1];
+    LIP_EX = [lipW, DUCK];
     var order = shuffle(WORDS.filter(function (w) { return w !== lipW; }));
-    round = { t1: order[0], t2: lipW, t3: order[1], log: { 1: { wrong: 0, help: 0 }, 2: { wrong: 0, help: 0 }, 3: { wrong: 0, help: 0 } } };
+    round = { t1: order[0], t2: lipW, t3: order[1], log: { 1: { wrong: 0, help: 0 }, 2: { wrong: 0, help: 0 }, 3: { wrong: 0, help: 0 } }, lipDone: {} };
     clearTimeout(lipTimer);
     [1, 2, 3].forEach(function (n) {
       $("m" + n).textContent = ""; $("m" + n).className = "msg";
@@ -888,13 +940,8 @@ footer b{color:var(--p2);white-space:nowrap}
     });
     $("orig2").hidden = true;
     $("said1").hidden = true; $("said1").textContent = ""; $("reveal1").setAttribute("aria-expanded", "false");
-    buildPictures(1); buildPictures(2); buildSentences();
-    $("frame").innerHTML = "";
-    renderFrame(round.t2, "closed", false);
-    $("vis").innerHTML = round.t2.visemes.map(function (v, i) {
-      return '<li aria-label="شكل الفم ' + ar(i + 1) + ": " + v[1] + '">' + mouthSvg(v[0]) + "<span>" + v[1] + "</span></li>";
-    }).join("");
-    $("grp").textContent = "مجموعة الكلمة: " + round.t2.group;
+    buildPictures(1); buildSentences();
+    setupLip(0);
     var s = round.t3.sit;
     $("sitImg").src = s.img; $("sitImg").alt = "صورة توضيحية للموقف";
     $("sitText").textContent = s.prompt;
@@ -902,20 +949,52 @@ footer b{color:var(--p2);white-space:nowrap}
     $("startTxt").textContent = "ابدئي جولة جديدة";
     stepTo(1);
   }
+  var LIP_EX = [];
+  function setupLip(k) {
+    clearTimeout(lipTimer); stopLipVideo();
+    round.t2 = LIP_EX[k]; round.log[2] = { wrong: 0, help: 0 };
+    each(document.querySelectorAll("#lipex .exb"), function (b) { b.setAttribute("aria-pressed", String(+b.dataset.ex === k)); });
+    $("m2").textContent = ""; $("m2").className = "msg";
+    $("help2").hidden = true; $("next2").disabled = true; $("orig2").hidden = true; $("ex2next").hidden = true;
+    $("hb2").hidden = true; $("hb2").innerHTML = "";
+    buildPictures(2);
+    $("frame").innerHTML = "";
+    renderFrame(round.t2, "closed", false);
+    var lw = round.t2.lipWords || [{ name: "", group: round.t2.group, visemes: round.t2.visemes }];
+    $("visT").textContent = lw.length > 1 ? "أشكال الفم في الكلمتين بالترتيب" : "أشكال الفم في الكلمة بالترتيب";
+    $("vis").innerHTML = lw.map(function (g) {
+      return (g.name ? '<p class="vis-word">' + g.name + "</p>" : "") + '<ol class="visemes' + (g.visemes.length > 3 ? " four" : "") + '" aria-label="أشكال الفم في ' + (g.name || "الكلمة") + '">' +
+        g.visemes.map(function (v, i) { return '<li aria-label="شكل الفم ' + ar(i + 1) + ": " + v[1] + '">' + mouthSvg(v[0]) + "<span>" + v[1] + "</span></li>"; }).join("") + "</ol>";
+    }).join("");
+    $("grp").textContent = lw.length > 1 ? "مجموعة الكلمة الأولى: " + lw[0].group + " · الثانية: " + lw[1].group : "مجموعة الكلمة: " + round.t2.group;
+  }
 
   function summary() {
     var names = { 1: "أستمع وأختار", 2: "أقرأ الشفاه", 3: "أفهم وأتواصل" }, tot = 0;
-    $("sum").innerHTML = [1, 2, 3].map(function (n) {
-      var l = round.log[n], st = 3 - l.help;
+    var rows = [{ n: 1, w: round.t1.word, l: round.log[1], no: $("c1").dataset.done !== "1" }];
+    LIP_EX.forEach(function (x, k) { var d = round.lipDone[k]; if (d) rows.push({ n: 2, w: d.word, l: d }); });
+    if (rows.length === 1) rows.push({ n: 2, w: round.t2.word, l: round.log[2], no: true });
+    rows.push({ n: 3, w: round.t3.word, l: round.log[3], no: $("c3").dataset.done !== "1" });
+    $("sum").innerHTML = rows.map(function (r) {
+      var n = r.n, l = r.l, st = r.no ? 0 : 3 - l.help;
       tot += st;
-      return "<tr><td>" + names[n] + '</td><td class="w">' + target(n).word + "</td><td>" + ar(l.wrong) + "</td><td>" + HELP_NAMES[l.help] +
+      if (r.no) return "<tr><td>" + names[n] + '</td><td class="w">' + r.w + "</td><td>–</td><td>لم تُنجز بعد</td><td>–</td></tr>";
+      return "<tr><td>" + names[n] + '</td><td class="w">' + r.w + "</td><td>" + ar(l.wrong) + "</td><td>" + HELP_NAMES[l.help] +
         '</td><td class="stars"><span aria-hidden="true">' + "★".repeat(st) + '<span class="off">' + "★".repeat(3 - st) + '</span></span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">' + ar(st) + " من ٣ نجوم</span></td></tr>";
     }).join("");
-    $("total").textContent = "المجموع: " + ar(tot) + " من ٩ نجوم";
+    $("total").textContent = "المجموع: " + ar(tot) + " من " + ar(rows.length * 3) + " نجوم";
     stepTo(4);
   }
 
   $("start").addEventListener("click", startRound);
+  /* تنقّل حر: الضغط على أي مرحلة، وزر «السابق» في كل خطوة */
+  function goStep(n) { if (!round) return; if (n === 4) summary(); else stepTo(n); }
+  each($("steps").children, function (li, k) {
+    li.setAttribute("role", "button"); li.setAttribute("tabindex", "0");
+    li.addEventListener("click", function () { goStep(k + 1); });
+    li.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goStep(k + 1); } });
+  });
+  each(document.querySelectorAll("[data-back]"), function (b) { b.addEventListener("click", function () { goStep(+b.dataset.back); }); });
   $("again").addEventListener("click", startRound);
   $("play1").addEventListener("click", function () { speak(round.t1.word, { src: round.t1.audio, btn: $("play1") }); });
   $("slow1").addEventListener("click", function () { speak(round.t1.word, { src: round.t1.audio, rate: 0.55, btn: $("play1") }); });
@@ -923,6 +1002,8 @@ footer b{color:var(--p2);white-space:nowrap}
   $("sitSay").addEventListener("click", function () { speak(round.t3.sit.prompt, { btn: $("sitSay") }); });
   [1, 2, 3].forEach(function (n) { $("help" + n).addEventListener("click", function () { help(n); }); });
   $("orig2").addEventListener("click", function () { playLips(true); });
+  each(document.querySelectorAll("#lipex .exb"), function (b) { b.addEventListener("click", function () { setupLip(+b.dataset.ex); }); });
+  $("ex2next").addEventListener("click", function () { setupLip(round.t2 === LIP_EX[0] ? 1 : 0); $("h2").focus({ preventScroll: true }); });
   $("reveal1").addEventListener("click", function () {
     var s = $("said1"), open = s.hidden;
     s.hidden = !open; s.textContent = open ? round.t1.word : "";
